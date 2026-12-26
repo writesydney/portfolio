@@ -40,8 +40,8 @@ const page=(file,title,current,desc,body)=>{
 `)};
 
 const tile=(href,img,label)=>`<${href?`a href="${href}"`:'div'} class="tile">${img}<p>${label}</p></${href?'a':'div'}>`;
-page('index.html','Design portfolio','Work','Portfolio of a product and brand designer. The home page lists case studies as large image tiles, with links to a play section of illustration and ceramics. Minimal white layout with monospace text.',
-`<h1 class="intro headline">[Name] is a product and brand designer. [One line on what you do and what you’re looking for.]</h1>
+page('index.html','Sydney Robertson, product designer','Work','Portfolio of Sydney Robertson, a product designer. The home page lists case studies as large image tiles, with links to a play section of illustration and ceramics. Minimal white layout with monospace text.',
+`<h1 class="intro headline">Hi, I’m Sydney Robertson, a product designer, and I like to make things easier to use.</h1>
 <div class="tiles">
 ${tile('throw.html',`<div class="pic device">${pic('throw-hero','')}</div>`,'Throw Pottery Studio website')}
 ${tile('chatbooks.html',`<div class="pic device screens">${['studio','smart','next'].map(n=>pic('chatbooks-hero-'+n,'')).join('')}</div>`,'Chatbooks catch-up flows')}
