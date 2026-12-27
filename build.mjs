@@ -43,7 +43,7 @@ ${next[file]?`<footer>${next[file]}</footer>
 </html>
 `)};
 
-const tile=(href,img,label)=>`<${href?`a href="${href}"`:'div'} class="tile">${img}<p>${label}</p></${href?'a':'div'}>`;
+const tile=(href,img,label)=>`<${href?`a href="${href}"`:'div'} class="tile"><div class="thumb">${img}</div><p>${label}</p></${href?'a':'div'}>`;
 page('index.html','Sydney Robertson, product designer','Work','Portfolio of Sydney Robertson, a product designer. The home page lists case studies as large image tiles, with links to a play section of illustration and ceramics. Minimal white layout with monospace text.',
 `<h1 class="intro headline">Hi, I’m Sydney Robertson, a product designer, and I like to make things easier to use.</h1>
 <div class="tiles">

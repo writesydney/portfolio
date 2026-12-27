@@ -51,6 +51,12 @@ h3,.label{font-size:inherit;line-height:inherit;font-weight:700}
 .tile .pic.device img{width:82.5%;height:auto}
 .tile p{margin-top:11px}
 a.tile:hover p{text-decoration:underline;color:var(--ink)}
+/* The picture zooms inside its frame on hover. Change 1.05 for more or less zoom. */
+.thumb{overflow:hidden}
+.thumb .pic{transition:scale .6s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){a.tile:hover .pic{scale:1.05}}
+a.tile:focus-visible .pic{scale:1.05}
+@media(prefers-reduced-motion:reduce){.thumb .pic{transition:none;scale:none!important}}
 
 /* Galleries */
 body:has(.gallery){--column:1248px}   /* 50% wider than the other pages */
