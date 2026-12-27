@@ -36,48 +36,56 @@ export default pic=>`<article class="case">
 <div><dt>Skills</dt><dd>Brand strategy, Information architecture, Product design, Web design</dd></div>
 <div><dt>Team</dt><dd>JP (Owner), Sam (Engineering)</dd></div>
 </dl>
-<p>Throw is a pottery studio in Provo and Lehi, Utah. Its website grew one page at a time until customers couldn’t tell what to book or how to become a member. I designed a new design system, website, booking flow and member portal. Now beginners can book a class without calling to ask questions, and members can manage their own membership. It launched in November 2026.</p>
+<p>Throw is a pottery studio that started in a garage and grew to two locations, in Provo and Lehi, Utah. Just before the second studio opened, JP, the owner, realized his website was getting unruly. Pages had been added as each need came up, until the site was a patchwork quilt. Customers couldn’t tell what to book or how to become a member. I designed a new website, booking flow and member portal. Now new customers understand what Throw sells and how to book, and members can join and manage their memberships online. It launched in November 2026.</p>
 
 ${fade('laptop',pic('throw-hero-before','The old Throw home page on a laptop, headed Welcome to Throw Art Studio'),pic('throw-hero','The new Throw home page on a laptop, headed Learn to throw'))}
 <dl class="stats">
 <div><dt>23 → 5</dt><dd>Menu links</dd></div>
 <div><dt>37 pages → 18 pages</dt><dd>Overall pages</dd></div>
 <div><dt>At the studio → online</dt><dd>How you join</dd></div>
-<div><dt>19</dt><dd>Conflicts resolved</dd></div>
+<div><dt>19 → 0</dt><dd>Contradictory pricing and policies</dd></div>
 </dl>
 
 <section>${kicker('The Problem','Customers couldn’t tell where to go')}<p class="headline">The site was complex because Throw had added to it, piece by piece, as the business grew.</p></section>
 <div class="panel menus">${[1,2,3,4,5].map(i=>pic('throw-old-menu-'+i,`Old Throw mobile menu, screen ${i} of 5`)).join('')}</div>
 <div class="problems">
-<div>${item('01-Same class, different name','The same class was sold under different names across 23 menu links, so people couldn’t tell which one was right for them.')}${quote('I didn’t know that a Pottery Wheel Experience was a one-time class.')}</div>
-<div>${item('02-You booked before you knew the details','You had to pick a day and time before you knew what the class involved. So checkout tried to explain everything in long blocks of text, and some of that text contradicted itself.')}${quote('So clay is included, but I pay for it in the studio? Is it included or not?')}</div>
+<div>${item('01-Same class, different name','Users couldn’t tell what to book, because one class was listed under as many as four different names.')}${quote('I didn’t know that a Pottery Wheel Experience was a one-time class.')}</div>
+<div>${item('02-You booked before you knew the details','The site had people pick a day and time before they knew what a class involved. So checkout tried to explain everything in long blocks of text, and some of it contradicted itself.')}${quote('So clay is included, but I pay for it in the studio? Is it included or not?')}</div>
 <div>${item('03-You had to call or visit to join','Memberships are Throw’s biggest source of revenue, but you couldn’t buy one online. Every new member depended on staff answering a call or a message.')}${quote('Oh, I can’t buy a membership here?')}</div>
 </div>
 
-<section>${kicker('The Solution','Fewer choices &amp; clearer answers')}${item('01-Decide what Throw sells','Before designing anything, I needed to know what Throw actually sold. The price list, staff FAQ and website disagreed in 19 places, including two prices for the Pro membership. I put it all in one doc, and JP and I resolved every conflict. That doc became the source of truth for every page I designed.')}</section>
+<section>${kicker('The Solution','Fewer choices &amp; clearer answers')}${item('01-Decide what Throw sells','Before designing anything, I needed to know what Throw actually sold. The price list, staff FAQ and website disagreed in 19 places. I put it all in one doc, and JP and I resolved every conflict. That doc became the source of truth for every page I designed.')}</section>
 <section class="stack"><p class="headline">The first step was designing the part no one sees.</p>
 <div class="panel doc">${pic('throw-conflicts','Table headed Conflicts to Resolve, comparing the price list, FAQ and website with the final decision')}</div>
-<p>Part of the doc JP and I worked through. Each row is a place where the sources disagreed. Later sections covered the 12 policies that weren’t written down anywhere.</p></section>
-<section class="stack"><p>Next, JP and I mapped how people usually get into pottery. A one-time class sparks interest, a 4-week course teaches the basics, and a membership is where people build skill. That became the site’s structure. The old menu’s 23 links became 5 offerings, ordered from least to most commitment.</p>${menuMap()}</section>
+<p>Part of the doc JP and I worked through to resolve conflicting prices and policies, and to write down the ones that weren’t recorded anywhere.</p></section>
+<section class="stack">${menuMap()}<p>Next, I mapped how people usually get into pottery. A one-time class sparks interest, a 4-week course teaches the basics, and a membership is where people build skill. I proposed this as the site’s structure, and JP agreed. Kid courses and group events sit outside that path, but they bring in enough business to earn their own spot. The old menu’s 23 links became 5 offerings: the three-step path first, then the two specialty offerings.</p></section>
 <div class="pair">
 <div>${fade('phone',pic('throw-class-page-before','Old booking page on a phone, a long block of text describing the class'),pic('throw-class-page','New class page on a phone, showing price, when, where and what is included'))}${item('02-Answer questions before people book','The old flow asked people to pick a time before they knew what the class was, so checkout had to explain everything. Now each class page covers the price, what’s included, when and where, before you book.')}</div>
 <div>${fade('phone',pic('throw-membership-page-before','Old membership page on a phone, a form for booking a studio tour'),pic('throw-membership-page','New membership page on a phone, headed Choose your membership'))}${item('03-Online memberships','For the first time, people can buy a membership online. Once they sign in, members can book workshops, check kiln updates, and pause or cancel, all in one place.')}</div>
 </div>
 
-<section>${kicker('The Outcome','A site that answers your questions')}<p class="headline">People understood class and course sign ups but memberships had trouble converting</p></section>
+<section>${kicker('The Outcome','A site that answers your questions')}<p class="headline">People now understand what they are being sold and how to sign up</p></section>
 ${fade('laptop',pic('throw-outcome-before','Old class page on a laptop, headed Our Provo Pottery Classes, with paragraphs of small text'),pic('throw-outcome','New Throw home page on a laptop, showing pottery class, course and membership cards'))}
 <div class="pair">
 ${item('01-Launched in November 2026','Bookings held steady through a full rebuild, and <strong>engagement rose from 42% to 50%</strong> in the first month.')}
-${item('02-People understand what they’re booking','On the old site, testers couldn’t tell the classes apart or buy a membership. On the new site, all five booked a one-time class and a 4-week course without help.')}
-${item('03-We set up tracking','I asked Sam to track drop off, conversion and the questions customers asked. This tracking didn’t exist in a consolidated place before, so now everyone had access to the same numbers.')}
-${item('04-Members can join online','6 people signed up in the first 4 weeks, which wasn’t possible before.','One early learning was that 90% of visitors left the plans page without picking a plan, and all five testers found the tiers confusing. So I redesigned the page (shown above) to put the tiers side by side and show billing up front.')}
+${item('02-Every tester booked without help','On the old site, testers couldn’t tell the classes apart or buy a membership. On the new site, all five booked a one-time class and a 4-week course on their own.')}
+${item('03-Everyone sees the same numbers','I asked Sam to build dashboards for drop-off, conversions and customer questions, all in one place for the first time. One early pattern: most questions are now about a specific booking (“Can I switch to February?”), not about what Throw sells.')}
+${item('04-Membership went online','6 people joined online in the first 4 weeks, which wasn’t possible before. Most members still join in person after a 4-week course, so that number will most likely stay small.')}
 </div>
 
 <section>${kicker('Key takeaways','What I learned')}
 <div class="lessons"><div>
-${item('The website was a symptom','The confusing pages came from products and policies that had never been decided. Helping JP simplify what he sells mattered more than any screen I designed.')}
-${item('Someone has to be committed to keeping things simple','The old site got messy one quick addition at a time, and the new one could too. Since I left just a month after the site was launched I wrote a guide for adding a class or changing a policy without breaking the structure. Next time I’d plan for who owns a site after launch from the very first week.')}
+${item('The website was a symptom','The confusing pages came from products and policies no one had decided. Helping JP simplify what Throw sells mattered more than any screen I designed.')}
+${item('Simple only lasts if someone owns it','The old site got messy one quick addition at a time, and the new one could too. Before I left, I wrote a guide for adding a class or changing a policy without breaking the structure. On my next project, I’ll decide who owns the site after launch in the first week, not the last.')}
 </div><div>
-${item('I work best with a PM','There was no PM on this project, so I took on the work a PM usually owns: setting scope, deciding what made v1, and managing the client relationship. I do some of this in my day-to-day design work, but owning it fully showed me how much a PM shapes the product.','It also showed me that I do my best work in collaboration. The developer’s focus was on delivering what the client asked for, and the client had a steady stream of new ideas. I was often the one pushing for a simpler experience, one where customers could easily understand what Throw offers and how to sign up. Holding that line alone was hard. I missed having a partner to test ideas with and to help make the case to stakeholders.','Next time I’m in a role like this, I’ll set up decision-making earlier. I’ll agree on goals and scope up front and write down the reasons behind each decision, so that advocating for simplicity is a shared standard rather than one person’s opinion.')}
+${item('Make simplicity a shared rule, not an opinion','With no PM, I also set scope, decided what made V1, and managed the client. The client had a steady stream of new ideas, and I was often the one arguing to keep things simple. Next time I’ll agree on goals and write down the reasons behind each decision up front, so “keep it simple” is something we all agreed to, not one person’s taste.')}
+</div></div></section>
+
+<section>${kicker('What I’d do next','Things I’d do if I were still on this project')}
+<div class="lessons"><div>
+${item('Onboard new members','Before I left, I designed member portal screens that guide new members through their first steps, like booking a free private lesson. Keeping members coming back is the problem I’d most like to keep working on.')}
+${item('Let people reschedule, not only cancel','Customers ask for it often, especially for 4-week courses. I’d explore how to let them move a booking themselves.')}
+</div><div>
+${item('Fix pickup notifications','“Are my pieces ready?” is the second most common customer question and a clear pain point in their experience.')}
 </div></div></section>
 </article>${fadeScript}`;
