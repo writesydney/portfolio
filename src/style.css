@@ -27,7 +27,8 @@ a{color:inherit;text-underline-offset:4px}
 header,main,footer{width:min(var(--column),100% - 2*var(--gutter));margin-inline:auto}
 
 header{position:relative;display:flex;justify-content:center;align-items:center;min-height:44px;margin-top:64px}
-.logo{position:absolute;left:0;width:37px;height:30px;background:#d9d9d9}
+.logo{position:absolute;left:0;top:50%;translate:0 -50%}
+.logo img{height:56px;width:auto}
 nav{display:flex;gap:26px}
 nav a,nav span{padding:12px;text-decoration:none}
 nav a:hover{text-decoration:underline}
