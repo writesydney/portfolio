@@ -12,7 +12,7 @@
   --column:832px;          /* widest the content gets */
   --section:160px;         /* gap between major sections of a case study */
   --gutter:16px;           /* side margin on small screens */
-  --ink:#000; --body:#4d4d4d; --panel:#f4f4f4; --rule:#e2e2e2; --empty:#c4c4c4;
+  --ink:#000; --body:#6b6b6b; --panel:#f4f4f4; --rule:#e2e2e2; --empty:#c4c4c4;
   --sans:"Figtree",system-ui,sans-serif;
   --mono:"Space Mono",ui-monospace,Menlo,monospace;
 }

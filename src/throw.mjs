@@ -16,16 +16,16 @@ function menuMap(){
   for(const [head,...links] of OLD){
     left+=`<text x="28" y="${y}" font-size="10" font-weight="700" fill="#000">${head}</text>`;y+=18;
     for(const [name,k] of links){
-      left+=`<circle cx="31" cy="${y-3.5}" r="3" fill="${C[k]}"/><text x="42" y="${y}" font-size="10" fill="#4d4d4d">${name}</text>`;
+      left+=`<circle cx="31" cy="${y-3.5}" r="3" fill="${C[k]}"/><text x="42" y="${y}" font-size="10" fill="var(--body)">${name}</text>`;
       lines+=`<path d="M212 ${y-3.5}C310 ${y-3.5} 310 ${ty[k]} 404 ${ty[k]}" stroke="${C[k]}"${k=='off'?' stroke-dasharray="2 3"':''}/>`;y+=18;
     }
     y+=16;
   }
   const right=NEW.map(([k,n])=>{const t=ty[k],off=k=='off',w=off?216:n.length*7.35+36;
     return `<rect x="412" y="${t-17}" width="${w}" height="${off?80:34}" rx="6" ${off?'fill="none" stroke="#b9b8ab" stroke-dasharray="4 3"':'fill="#fff"'}/><circle cx="425" cy="${t}" r="3.5" fill="${off?'#4a4a4a':C[k]}"/><text x="435" y="${t+4}" font-size="12" font-weight="700" fill="#000">${n}</text>`
-      +(off?`<text font-size="12" fill="#4d4d4d"><tspan x="422" y="${t+27}">Footer, home page, or</tspan><tspan x="422" y="${t+46}">chosen during booking</tspan></text>`:'')}).join('');
+      +(off?`<text font-size="12" fill="var(--body)"><tspan x="422" y="${t+27}">Footer, home page, or</tspan><tspan x="422" y="${t+46}">chosen during booking</tspan></text>`:'')}).join('');
   const list=NEW.map(([k,n])=>`<li><i style="background:${C[k]}"></i><strong>${n}</strong><ul>${OLD.flatMap(g=>g.slice(1)).filter(l=>l[1]==k).map(l=>`<li>${l[0]}</li>`).join('')}</ul></li>`).join('');
-  return `<div class="panel map"><svg viewBox="0 0 661 ${y+8}" role="img" aria-label="Diagram: 23 links in the old menu regrouped into five offerings and a sign in link, with nine links moved off the main navigation."><text x="28" y="38" font-size="12" fill="#4d4d4d">Old menu</text><text x="412" y="38" font-size="12" fill="#4d4d4d">New menu</text><g fill="none" stroke-width="1.2">${lines}</g>${left}${right}</svg><ul>${list}</ul></div>`;
+  return `<div class="panel map"><svg viewBox="0 0 661 ${y+8}" role="img" aria-label="Diagram: 23 links in the old menu regrouped into five offerings and a sign in link, with nine links moved off the main navigation."><text x="28" y="38" font-size="12" fill="var(--body)">Old menu</text><text x="412" y="38" font-size="12" fill="var(--body)">New menu</text><g fill="none" stroke-width="1.2">${lines}</g>${left}${right}</svg><ul>${list}</ul></div>`;
 }
 
 export default pic=>`<article class="case">
