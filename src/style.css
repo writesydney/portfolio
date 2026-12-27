@@ -68,7 +68,15 @@ a.tile:hover p{text-decoration:underline;color:var(--ink)}
 .facts div{display:grid;grid-template-columns:195px 1fr}
 .facts+p{margin-top:40px}
 .panel{position:relative;background:var(--panel);border-radius:12px;display:flex;justify-content:center;align-items:center}
-.panel .after{position:absolute;left:3.5%;bottom:15px}
+/* Before and After sit on top of each other; the Before image fades in and out over the After image. */
+.shots{display:grid}.shots img{grid-area:1/1}
+.fade img:last-child{transition:opacity .9s ease-in-out}
+.fade[data-show=after] img:last-child{opacity:0}
+.fade figcaption{position:absolute;left:calc(3.5% - 8px);bottom:5px;display:flex}
+.fade button{all:unset;padding:10px 8px;cursor:pointer;color:var(--body)}
+.fade button:hover{text-decoration:underline;text-underline-offset:4px}
+.fade button[aria-pressed=true]{font-weight:700;color:var(--ink)}
+.fade button:focus-visible{outline:2px solid #2540ff;outline-offset:-4px}
 .laptop{padding:51px 9% 50px}.laptop img{width:100%}
 .case>.stats{margin-top:24px}
 .stats dt{flex:none}
@@ -91,7 +99,7 @@ blockquote footer{all:unset;display:block;margin-top:5px;font-weight:700}
 .doc{padding:45px 10.7% 0;overflow:hidden}.doc img{width:100%}
 .stack .headline{max-width:none}
 .stack>*+*{margin-top:24px}
-.phone{height:380px}.phone img{width:144px;border-radius:22px}
+.phone{height:380px}.phone img{width:144px}
 .phone+.item{margin-top:24px}
 .lessons{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:24px}
 .lessons>div{display:grid;gap:32px;align-content:start}
@@ -123,6 +131,8 @@ blockquote footer{all:unset;display:block;margin-top:5px;font-weight:700}
 .bar{display:flex;align-items:center;gap:8px;line-height:20px}
 .bar i{height:16px;border-radius:3px}
 .smart>i,i.smart{background:var(--smart)}.studio>i,i.studio{background:var(--studio)}
+
+@media(prefers-reduced-motion:reduce){.fade img:last-child{transition:none}}
 
 @media(max-width:640px){
   .screens{padding:28px 5%;gap:3%}.screens img{width:31%}

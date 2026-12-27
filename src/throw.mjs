@@ -1,5 +1,5 @@
 // Case study: Throw pottery studio. Copy comes from the Figma frame "Case study 1".
-import {kicker,item,quote as said} from './parts.mjs';
+import {kicker,item,quote as said,fade,fadeScript} from './parts.mjs';
 const quote=q=>said(`“${q}”`,'Old site tester');
 
 // Old menu link -> new menu entry
@@ -38,7 +38,7 @@ export default pic=>`<article class="case">
 </dl>
 <p>Throw is a pottery studio in Provo and Lehi, Utah. Its website grew one page at a time until customers couldn’t tell what to book or how to become a member. I designed a new design system, website, booking flow and member portal. Now beginners can book a class without calling to ask questions, and members can manage their own membership. It launched in November 2026.</p>
 
-<figure class="panel laptop">${pic('throw-hero','The new Throw home page on a laptop, headed Learn to throw')}<figcaption class="after">After</figcaption></figure>
+${fade('laptop',pic('throw-hero-before','The old Throw home page on a laptop, headed Welcome to Throw Art Studio'),pic('throw-hero','The new Throw home page on a laptop, headed Learn to throw'))}
 <dl class="stats">
 <div><dt>23 → 5</dt><dd>Menu links</dd></div>
 <div><dt>37 pages → 18 pages</dt><dd>Overall pages</dd></div>
@@ -60,12 +60,12 @@ export default pic=>`<article class="case">
 <p>Part of the doc JP and I worked through. Each row is a place where the sources disagreed. Later sections covered the 12 policies that weren’t written down anywhere.</p></section>
 <section class="stack"><p>Next, JP and I mapped how people usually get into pottery. A one-time class sparks interest, a 4-week course teaches the basics, and a membership is where people build skill. That became the site’s structure. The old menu’s 23 links became 5 offerings, ordered from least to most commitment.</p>${menuMap()}</section>
 <div class="pair">
-<div><figure class="panel phone">${pic('throw-class-page','New class page on a phone, showing price, when, where and what is included')}<figcaption class="after">After</figcaption></figure>${item('02-Answer questions before people book','The old flow asked people to pick a time before they knew what the class was, so checkout had to explain everything. Now each class page covers the price, what’s included, when and where, before you book.')}</div>
-<div><figure class="panel phone">${pic('throw-membership-page','New membership page on a phone, headed Choose your membership')}<figcaption class="after">After</figcaption></figure>${item('03-Online memberships','For the first time, people can buy a membership online. Once they sign in, members can book workshops, check kiln updates, and pause or cancel, all in one place.')}</div>
+<div>${fade('phone',pic('throw-class-page-before','Old booking page on a phone, a long block of text describing the class'),pic('throw-class-page','New class page on a phone, showing price, when, where and what is included'))}${item('02-Answer questions before people book','The old flow asked people to pick a time before they knew what the class was, so checkout had to explain everything. Now each class page covers the price, what’s included, when and where, before you book.')}</div>
+<div>${fade('phone',pic('throw-membership-page-before','Old membership page on a phone, a form for booking a studio tour'),pic('throw-membership-page','New membership page on a phone, headed Choose your membership'))}${item('03-Online memberships','For the first time, people can buy a membership online. Once they sign in, members can book workshops, check kiln updates, and pause or cancel, all in one place.')}</div>
 </div>
 
 <section>${kicker('The Outcome','A site that answers your questions')}<p class="headline">People understood class and course sign ups but memberships had trouble converting</p></section>
-<figure class="panel laptop">${pic('throw-outcome','New Throw home page on a laptop, showing pottery class, course and membership cards')}<figcaption class="after">After</figcaption></figure>
+${fade('laptop',pic('throw-outcome-before','Old class page on a laptop, headed Our Provo Pottery Classes, with paragraphs of small text'),pic('throw-outcome','New Throw home page on a laptop, showing pottery class, course and membership cards'))}
 <div class="pair">
 ${item('01-Launched in November 2026','Bookings held steady through a full rebuild, and <strong>engagement rose from 42% to 50%</strong> in the first month.')}
 ${item('02-People understand what they’re booking','On the old site, testers couldn’t tell the classes apart or buy a membership. On the new site, all five booked a one-time class and a 4-week course without help.')}
@@ -80,4 +80,4 @@ ${item('Someone has to be committed to keeping things simple','The old site got 
 </div><div>
 ${item('I work best with a PM','There was no PM on this project, so I took on the work a PM usually owns: setting scope, deciding what made v1, and managing the client relationship. I do some of this in my day-to-day design work, but owning it fully showed me how much a PM shapes the product.','It also showed me that I do my best work in collaboration. The developer’s focus was on delivering what the client asked for, and the client had a steady stream of new ideas. I was often the one pushing for a simpler experience, one where customers could easily understand what Throw offers and how to sign up. Holding that line alone was hard. I missed having a partner to test ideas with and to help make the case to stakeholders.','Next time I’m in a role like this, I’ll set up decision-making earlier. I’ll agree on goals and scope up front and write down the reasons behind each decision, so that advocating for simplicity is a shared standard rather than one person’s opinion.')}
 </div></div></section>
-</article>`;
+</article>${fadeScript}`;
