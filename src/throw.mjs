@@ -32,7 +32,7 @@ export default pic=>`<article class="case">
 <div class="title"><p class="label">Throw pottery studio</p><h1 class="headline">The studio was simple. The website wasn’t.</h1></div>
 <dl class="facts">
 <div><dt>Role</dt><dd>Product &amp; Brand Designer (Sole designer)</dd></div>
-<div><dt>Timeframe</dt><dd>2026-Jan 2027</dd></div>
+<div><dt>Timeframe</dt><dd>Apr 2026-Dec 2026</dd></div>
 <div><dt>Skills</dt><dd>Brand strategy, Information architecture, Product design, Web design</dd></div>
 <div><dt>Team</dt><dd>JP (Owner), Sam (Engineering)</dd></div>
 </dl>
