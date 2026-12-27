@@ -15,7 +15,11 @@ const pic=(name,alt,ratio)=>{
   const f=real[name]??temp[name]; if(!f) throw Error('No image called '+name);
   if(!real[name]) missing.push(name);
   const out='img/'+path.basename(f); fs.copyFileSync(f,at('dist',out));
-  return `<img src="${out}" alt="${alt}"${ratio?` style="aspect-ratio:1/${ratio}" loading="lazy"`:''}>`;
+  const img=`<img src="${out}" alt="${alt}"${ratio?` style="aspect-ratio:1/${ratio}" loading="lazy"`:''}>`;
+  // An animation with a NAME-still image shows the still to people who turn off motion.
+  const still=real[name+'-still']; if(!still) return img;
+  fs.copyFileSync(still,at('dist/img',path.basename(still)));
+  return `<picture><source media="(prefers-reduced-motion: reduce)" srcset="img/${path.basename(still)}">${img}</picture>`;
 };
 const next={'throw.html':'<a href="chatbooks.html">Next: Chatbooks catch-up flows</a>','chatbooks.html':'<a href="throw.html">Next: Throw Pottery Studio website</a>'};
 const page=(file,title,current,desc,body)=>{
