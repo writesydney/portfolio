@@ -10,6 +10,7 @@
   --leading:1.6;
   --headline:1.375rem;      /* 22px */
   --column:832px;          /* widest the content gets */
+  --section:160px;         /* gap between major sections of a case study */
   --gutter:16px;           /* side margin on small screens */
   --ink:#000; --body:#4d4d4d; --panel:#f4f4f4; --rule:#e2e2e2; --empty:#c4c4c4;
   --sans:"Radio Canada",system-ui,sans-serif;   /* stand-in headline font */
@@ -58,6 +59,7 @@ a.tile:hover p{text-decoration:underline;color:var(--ink)}
 /* Case study */
 .case>*{margin-top:80px}
 .case>.title{margin-top:56px}
+.case>section:has(>.kicker){margin-top:var(--section)}
 .title .headline{margin-top:36px;max-width:none}
 .facts{display:grid;gap:16px;margin-top:80px!important}
 .facts dt,.label{font-weight:700;color:var(--ink)}
