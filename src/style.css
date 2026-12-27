@@ -53,6 +53,8 @@ h3,.label{font-size:inherit;line-height:inherit;font-weight:700}
 a.tile:hover p{text-decoration:underline;color:var(--ink)}
 
 /* Galleries */
+body:has(.gallery){--column:1248px}   /* 50% wider than the other pages */
+@media(min-width:641px){body:has(.gallery){--gutter:32px}}
 .gallery-title{margin-top:36px;font-size:inherit;font-weight:400;color:var(--body)}
 .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3.4vw,24px);margin-top:32px;align-items:start}
 .gallery div{display:grid;gap:inherit}
