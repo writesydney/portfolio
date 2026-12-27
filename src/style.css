@@ -1,7 +1,7 @@
 @font-face{font-family:"Space Mono";src:url(fonts/space-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Space Mono";src:url(fonts/space-mono-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Space Mono";src:url(fonts/space-mono-latin-400-italic.woff2) format("woff2");font-style:italic;font-display:swap}
-@font-face{font-family:"Radio Canada";src:url(fonts/radio-canada-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Figtree";src:url(fonts/figtree-latin-400-normal.woff2) format("woff2");font-display:swap}
 
 /* Change these to restyle the whole site. */
 :root{
@@ -13,7 +13,7 @@
   --section:160px;         /* gap between major sections of a case study */
   --gutter:16px;           /* side margin on small screens */
   --ink:#000; --body:#4d4d4d; --panel:#f4f4f4; --rule:#e2e2e2; --empty:#c4c4c4;
-  --sans:"Radio Canada",system-ui,sans-serif;   /* stand-in headline font */
+  --sans:"Figtree",system-ui,sans-serif;
   --mono:"Space Mono",ui-monospace,Menlo,monospace;
 }
 *{box-sizing:border-box;min-width:0}
