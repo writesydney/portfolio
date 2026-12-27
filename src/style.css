@@ -70,13 +70,13 @@ a.tile:hover p{text-decoration:underline;color:var(--ink)}
 .panel{position:relative;background:var(--panel);border-radius:12px;display:flex;justify-content:center;align-items:center}
 /* Before and After sit on top of each other; the Before image fades in and out over the After image. */
 .shots{display:grid}.shots img{grid-area:1/1}
-.fade img:last-child{transition:opacity .9s ease-in-out}
-.fade[data-show=after] img:last-child{opacity:0}
-.fade figcaption{position:absolute;left:calc(3.5% - 8px);bottom:5px;display:flex}
-.fade button{all:unset;padding:10px 8px;cursor:pointer;color:var(--body)}
-.fade button:hover{text-decoration:underline;text-underline-offset:4px}
-.fade button[aria-pressed=true]{font-weight:700;color:var(--ink)}
-.fade button:focus-visible{outline:2px solid #2540ff;outline-offset:-4px}
+.fade :is(img,span){transition:opacity .9s ease-in-out}
+.fade[data-show=after] :is(img,span):last-child,.fade[data-show=before] span:first-child{opacity:0}
+/* The button covers the whole panel, so a tap anywhere works. */
+.fade button{all:unset;position:absolute;inset:0;padding:0 3.5% 15px;display:grid;align-content:end;cursor:pointer;border-radius:inherit;-webkit-tap-highlight-color:transparent}
+.fade figcaption{position:absolute;inset:0;border-radius:inherit}
+.fade button span{grid-area:1/1}
+.fade button:focus-visible{outline:2px solid #2540ff;outline-offset:4px}
 .laptop{padding:51px 9% 50px}.laptop img{width:100%}
 .case>.stats{margin-top:24px}
 .stats dt{flex:none}
@@ -132,7 +132,7 @@ blockquote footer{all:unset;display:block;margin-top:5px;font-weight:700}
 .bar i{height:16px;border-radius:3px}
 .smart>i,i.smart{background:var(--smart)}.studio>i,i.studio{background:var(--studio)}
 
-@media(prefers-reduced-motion:reduce){.fade img:last-child{transition:none}}
+@media(prefers-reduced-motion:reduce){.fade :is(img,span){transition:none}}
 
 @media(max-width:640px){
   .screens{padding:28px 5%;gap:3%}.screens img{width:31%}
