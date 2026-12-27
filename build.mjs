@@ -34,8 +34,8 @@ const page=(file,title,current,desc,body)=>{
 <a class="skip" href="#main">Skip to content</a>
 <header><a class="logo" href="index.html" aria-label="Home"></a><nav aria-label="Main">${link('index.html','Work')}${link('play.html','Play')}<span>Resume</span></nav></header>
 <main id="main">${body}</main>
-<footer>${next[file]??'<span></span>'}<span>[Email address]</span></footer>
-</body>
+${next[file]?`<footer>${next[file]}</footer>
+`:''}</body>
 </html>
 `)};
 
