@@ -6,8 +6,8 @@
 /* Change these to restyle the whole site. */
 :root{
   color-scheme:light;
-  --text:.75rem;            /* 12px, as in Figma. Try .875rem if it feels small. */
-  --leading:1.667;
+  --text:.875rem;          /* 14px */
+  --leading:1.6;
   --headline:1.375rem;      /* 22px */
   --column:832px;          /* widest the content gets */
   --gutter:16px;           /* side margin on small screens */
@@ -80,7 +80,7 @@ a.tile:hover p{text-decoration:underline;color:var(--ink)}
 .menus{gap:3.6%;padding:30px 6.5%}.menus img{width:20%;border-radius:4px}
 .problems{display:grid;gap:40px}
 .problems>div,.pair{display:grid;grid-template-columns:1fr 1fr;gap:32px 24px}
-.problems .item{max-width:317px}
+.problems .item{max-width:360px}
 blockquote{align-self:center;color:var(--ink)}
 blockquote p{font-style:italic}
 blockquote footer{all:unset;display:block;margin-top:5px;font-weight:700}
@@ -115,7 +115,7 @@ blockquote footer{all:unset;display:block;margin-top:5px;font-weight:700}
 .funnel figcaption p{display:flex;align-items:center;margin-top:8px}
 .funnel figcaption i{width:10px;height:10px;border-radius:50%;margin-right:8px}
 .funnel figcaption i+i,.funnel figcaption .studio{margin-left:28px}
-.step{display:grid;grid-template-columns:130px 1fr;align-items:center}
+.step{display:grid;grid-template-columns:150px 1fr;align-items:center}
 .bar{display:flex;align-items:center;gap:8px;line-height:20px}
 .bar i{height:16px;border-radius:3px}
 .smart>i,i.smart{background:var(--smart)}.studio>i,i.studio{background:var(--studio)}
@@ -126,7 +126,6 @@ blockquote footer{all:unset;display:block;margin-top:5px;font-weight:700}
   .matches,.funnel{padding:24px 20px}
   .match{grid-template-columns:1fr}.match i{width:2px;height:16px;margin-left:24px}.match.head{display:none}
   .step{grid-template-columns:1fr;gap:4px}
-  :root{--text:.875rem;--leading:1.6}      /* 14px on phones */
   header{margin-top:24px;justify-content:flex-end}
   nav{gap:0;margin-right:-12px}
   .facts div,.problems>div,.pair,.lessons{grid-template-columns:1fr}
