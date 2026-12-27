@@ -8,7 +8,7 @@
   color-scheme:light;
   --text:.875rem;          /* 14px */
   --leading:1.6;
-  --headline:1.375rem;      /* 22px */
+  --headline:1.875rem;      /* 30px */
   --column:832px;          /* widest the content gets */
   --section:160px;         /* gap between major sections of a case study */
   --gutter:16px;           /* side margin on small screens */
@@ -37,7 +37,7 @@ footer{display:flex;justify-content:space-between;gap:24px;margin-block:120px 64
 
 h1,h2,h3,strong,dt{color:var(--ink)}
 h3,.label{font-size:inherit;line-height:inherit;font-weight:700}
-.headline{font:400 var(--headline)/1.28 var(--sans);color:var(--ink);max-width:502px;text-wrap:balance}
+.headline{font:400 var(--headline)/1.2 var(--sans);color:var(--ink);max-width:685px;text-wrap:balance}
 
 /* Work and Play */
 .intro{margin-top:56px}
