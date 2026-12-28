@@ -67,13 +67,13 @@ ${fade('laptop',pic('throw-hero-before','The old Throw home page on a laptop, he
 </div>
 
 <section>${kicker('The Outcome','A site that answers your questions')}<p class="headline">People now understand what they are being sold and how to sign up</p></section>
-${fade('laptop',pic('throw-outcome-before','Old class page on a laptop, headed Our Provo Pottery Classes, with paragraphs of small text'),pic('throw-outcome','New Throw home page on a laptop, showing pottery class, course and membership cards'))}
 <div class="pair">
 ${item('01-Launched in November 2026','Bookings held steady through a full rebuild, and <strong>engagement rose from 42% to 50%</strong> in the first month.')}
 ${item('02-Every tester booked without help','On the old site, testers couldn’t tell the classes apart or buy a membership. On the new site, all five booked a one-time class and a 4-week course on their own.')}
 ${item('03-Everyone sees the same numbers','I asked Sam to build dashboards for drop-off, conversions and customer questions, all in one place for the first time. I noticed that most customer questions are now about a specific booking (“Can I switch to February?”), not about what Throw sells.')}
 ${item('04-Membership went online','6 people joined online in the first 4 weeks, which wasn’t possible before. Most members still join in person after a 4-week course, so that number will most likely stay small.')}
 </div>
+${fade('laptop',pic('throw-outcome-before','Old class page on a laptop, headed Our Provo Pottery Classes, with paragraphs of small text'),pic('throw-outcome','New Throw home page on a laptop, showing pottery class, course and membership cards'))}
 
 <section>${kicker('Key takeaways','What I learned')}
 <div class="lessons"><div>
