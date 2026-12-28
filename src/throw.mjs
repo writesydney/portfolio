@@ -83,7 +83,7 @@ ${item('Simple only lasts if someone owns it','The old site got messy one quick 
 ${item('Make simplicity a shared rule, not an opinion','With no PM, I also set scope, decided what made V1, and managed the client. The client had a steady stream of new ideas, and I was often the one arguing to keep things simple. Next time I’ll agree on goals and write down the reasons behind each decision up front, so “keep it simple” is something we all agreed to, not one person’s taste.')}
 </div></div></section>
 
-<section>${kicker('What I’d do next','Things I’d do if I were still on this project')}
+<section>${kicker('Next steps','What I’d do if I was still on the project')}
 <div class="lessons"><div>
 ${item('Onboard new members','Before I left, I designed member portal screens that guide new members through their first steps, like booking a free private lesson. Keeping members coming back is the problem I’d most like to keep working on.')}
 ${item('Let people reschedule, not only cancel','Customers ask for it often, especially for 4-week courses. I’d explore how to let them move a booking themselves.')}
