@@ -74,9 +74,9 @@ body:has(.gallery){--column:1248px}   /* 50% wider than the other pages */
 .facts+p{margin-top:40px}
 .panel{position:relative;background:var(--panel);border-radius:12px;display:flex;justify-content:center;align-items:center}
 /* Before and After sit on top of each other; the Before image fades in and out over the After image. */
-.shots{display:grid}.shots img{grid-area:1/1}
-.fade :is(img,span){transition:opacity .9s ease-in-out}
-.fade[data-show=after] :is(img,span):last-child,.fade[data-show=before] span:first-child{opacity:0}
+.shots{display:grid}.shots>*{grid-area:1/1}
+.fade :is(.shots>*,span){transition:opacity .9s ease-in-out}
+.fade[data-show=after] :is(.shots>*,span):last-child,.fade[data-show=before] span:first-child{opacity:0}
 /* The button covers the whole panel, so a tap anywhere works. */
 .fade button{all:unset;position:absolute;inset:0;padding:0 3.5% 15px;display:grid;align-content:end;cursor:pointer;border-radius:inherit;-webkit-tap-highlight-color:transparent}
 .fade figcaption{position:absolute;inset:0;border-radius:inherit}
@@ -94,7 +94,11 @@ body:has(.gallery){--column:1248px}   /* 50% wider than the other pages */
 .kicker+.item{margin-top:24px}
 .item h3+p{margin-top:8px}
 .item p+p{margin-top:16px}
-.menus{gap:3.6%;padding:30px 6.5%}.menus img{width:20%;border-radius:4px}
+.menus{padding:48px 6.5%}.menus .shots{width:100%;justify-items:center}
+.menus .row{display:flex;gap:3.6%;width:100%}.row img{width:17.12%;border-radius:4px}
+.menus .shots>img{width:18.5%;align-self:center}
+/* The new phone would show around the old ones, so it fades out fully. */
+.menus[data-show=before] .shots>img{opacity:0}
 .problems{display:grid;gap:40px}
 .problems>div,.pair{display:grid;grid-template-columns:1fr 1fr;gap:32px 24px}
 .problems .item{max-width:360px}
@@ -138,7 +142,7 @@ blockquote footer{all:unset;display:block;margin-top:5px;font-weight:700}
 .bar i{height:16px;border-radius:3px}
 .smart>i,i.smart{background:var(--smart)}.studio>i,i.studio{background:var(--studio)}
 
-@media(prefers-reduced-motion:reduce){.fade :is(img,span){transition:none}}
+@media(prefers-reduced-motion:reduce){.fade :is(.shots>*,span){transition:none}}
 
 /* The menu diagram becomes a list before its text gets too small to read. */
 @media(max-width:780px){
@@ -160,7 +164,7 @@ blockquote footer{all:unset;display:block;margin-top:5px;font-weight:700}
   .facts,.case>.title+.facts{margin-top:48px!important}
   .case>*{margin-top:64px}
   .laptop{padding:32px 6% 52px}
-  .menus{gap:2%;padding:20px 4%}
+  .menus{padding:44px 4%}.menus .row{gap:2%}.row img{width:18.4%}.menus .shots>img{width:19.9%}
   .problems .item{max-width:none}
   .problems>div{gap:16px}
   .doc{padding:24px 6% 0}
