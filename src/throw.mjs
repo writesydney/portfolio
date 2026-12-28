@@ -69,7 +69,7 @@ ${fade('laptop',pic('throw-outcome-before','Old class page on a laptop, headed O
 <div class="pair">
 ${item('01-Launched in November 2026','Bookings held steady through a full rebuild, and <strong>engagement rose from 42% to 50%</strong> in the first month.')}
 ${item('02-Every tester booked without help','On the old site, testers couldn’t tell the classes apart or buy a membership. On the new site, all five booked a one-time class and a 4-week course on their own.')}
-${item('03-Everyone sees the same numbers','I asked Sam to build dashboards for drop-off, conversions and customer questions, all in one place for the first time. One early pattern: most questions are now about a specific booking (“Can I switch to February?”), not about what Throw sells.')}
+${item('03-Everyone sees the same numbers','I asked Sam to build dashboards for drop-off, conversions and customer questions, all in one place for the first time. I noticed that most customer questions are now about a specific booking (“Can I switch to February?”), not about what Throw sells.')}
 ${item('04-Membership went online','6 people joined online in the first 4 weeks, which wasn’t possible before. Most members still join in person after a 4-week course, so that number will most likely stay small.')}
 </div>
 
