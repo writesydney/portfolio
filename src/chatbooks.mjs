@@ -18,11 +18,11 @@ export default pic=>`<article class="case">
 ${rows('facts',[['Role','Product Designer'],['Timeframe','2026'],['Skills','Product design, Interaction design, UX writing'],['Team','Marissa (PM), Nick (Dev iOS), Christie (Research), Heather (Data)']])}
 <p>Chatbooks subscribers earn a credit for a new photo book every month. When life gets busy, the credits pile up and so does the guilt. I designed two flows that help people catch up on several books at once. In Studio, a designer makes their books for them. In Smart Select, the app picks the photos and she has the final say.</p>
 
-<div class="panel screens">${pic('chatbooks-hero-studio','Studio introduction screen')}${pic('chatbooks-hero-smart','Smart Select introduction screen')}${pic('chatbooks-hero-next','Screen inviting her to start the next book')}</div>
+<div class="panel screens">${pic('chatbooks-hero-1','Smart Select introduction screen, headed Make your books in minutes')}${pic('chatbooks-hero-2','Screen for confirming which months to catch up on')}${pic('chatbooks-hero-3','Screen saying your books are ready to review')}</div>
 ${rows('stats',[['24,000+','Books printed in 90 days'],['16.8% | 10.8%','Print rate (Smart Select | Studio)'],['2.7 | 3.6','Books printed per person (Smart Select | Studio)'],['July | September','Studio launch | Smart Select launch']])}
 
 <section>${kicker('The Problem','Wanting to catch up wasn’t enough')}<p class="headline">${H.problem}</p></section>
-<div class="panel backlog">${pic('chatbooks-backlog','App screen listing a backlog of unmade books')}</div>
+<div class="panel backlog">${pic('chatbooks-backlog','Monthbooks screen with 10 book credits, two finished books and a grid of empty months')}</div>
 <div class="problems">
 <div>${item('01-They still loved the books','In interviews, no one was angry or checked out. They were nurses, new parents and caregivers who had run out of time.')}${quote('“I love them, I’m just behind.”','Subscriber interview')}</div>
 <div>${item('02-Starting was the hard part','Once people sat down, making the books was quick, often 15 to 30 minutes. There was just never a reason to start today.')}${quote('“I am a procrastinator and was able to do all four.”','Subscriber who printed 4+ books')}</div>
@@ -35,8 +35,8 @@ ${rows('stats',[['24,000+','Books printed in 90 days'],['16.8% | 10.8%','Print r
 <p>In its first two months, about 1 in 10 people who saw Studio printed a book. Handing over your photos is a big ask, and research backed up what I’d suspected: most people, even when they’re behind, don’t want someone else choosing their memories. So I designed a second flow built on how people already caught up, in bursts.</p>
 <p class="headline">${H.smart}</p>
 <div class="pair">
-<div><div class="panel phone">${pic('chatbooks-smart-review','Smart Select review screen with a grid of chosen photos')}</div>${item('02-Smart Select: give her more control','Smart Select builds on how people already caught up: in bursts, several books in one sitting. She picks the months, the app finds her best photos for each one, and she keeps the final say.')}</div>
-<div><div class="panel phone">${pic('chatbooks-smart-next','Screen showing the next book ready to review')}</div>${item('03-Keep the momentum going','Research showed that progress carried people forward. When she finishes one book, the next is ready to review, so she never has to start over from the home screen.')}</div>
+<div><div class="panel phone large">${pic('chatbooks-smart-review','Smart Select review screen with a grid of chosen photos')}</div>${item('02-Smart Select: give her more control','Smart Select builds on how people already caught up: in bursts, several books in one sitting. She picks the months, the app finds her best photos for each one, and she keeps the final say.')}</div>
+<div><div class="panel phone large">${pic('chatbooks-smart-next','Screen showing the next book ready to review')}</div>${item('03-Keep the momentum going','Research showed that progress carried people forward. When she finishes one book, the next is ready to review, so she never has to start over from the home screen.')}</div>
 </div>
 <section class="stack"><p>Once we had two different ways to catch up we suggested different ways to catch up based on how far someone was behind.</p>
 <div class="panel matches"><div class="match head"><p>How far behind</p><i></i><p>What we suggest</p></div>

@@ -110,6 +110,7 @@ blockquote footer{all:unset;display:block;margin-top:5px;font-weight:700}
 .stack .headline{max-width:none}
 .stack>*+*{margin-top:24px}
 .phone{height:380px}.phone img{width:144px}
+.phone.large{height:auto;padding:7.3% 24%}.phone.large img{width:100%}
 .phone+.item{margin-top:24px}
 .lessons{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:24px}
 .lessons>div{display:grid;gap:32px;align-content:start}
@@ -121,11 +122,11 @@ blockquote footer{all:unset;display:block;margin-top:5px;font-weight:700}
 
 /* Chatbooks */
 .panel,.tile{--smart:#1b7a6e;--studio:#5557c8}
-.screens{gap:5.5%;padding:40px 8%}.screens img{width:26%;aspect-ratio:161/350;object-fit:cover;border-radius:8px}
-.screens.five{gap:2.8%;padding:36px 5.2%}.screens.five img{width:18%;aspect-ratio:104/226;border-radius:6px}
-.tile .pic.screens{display:flex;justify-content:center;gap:5.5%;padding:0 8%}
-.tile .pic.screens img{width:26%;height:auto}
-.backlog{padding-top:36px;overflow:hidden}.backlog img{width:48.4%}
+.screens{gap:3.4%;padding:6.2% 8%}.screens img{width:31%}
+.screens.five{gap:2.8%;padding:36px 5.2%}.screens.five img{width:18%}
+.tile .pic.screens{display:flex;justify-content:center;gap:3%;padding:0 12%}
+.tile .pic.screens img{width:31%;height:auto}
+.backlog{padding-top:36px;overflow:hidden}.backlog img{width:39%}
 .matches{display:grid;justify-content:stretch;gap:22px;padding:32px 40px}
 .match{display:grid;grid-template-columns:190fr 100fr 291fr;align-items:center;width:100%}
 .match:not(.head) p{background:#fff;border-radius:6px;padding:10px 14px;min-height:60px;align-content:center}
@@ -153,8 +154,8 @@ blockquote footer{all:unset;display:block;margin-top:5px;font-weight:700}
 }
 
 @media(max-width:640px){
-  .screens{padding:28px 5%;gap:3%}.screens img{width:31%}
-  .backlog img{width:62%}
+  .screens{padding:28px 5%;gap:3%}
+  .backlog img{width:56%}
   .matches,.funnel{padding:24px 20px}
   .match{grid-template-columns:1fr}.match i{width:2px;height:16px;margin-left:24px}.match.head{display:none}
   .step{grid-template-columns:1fr;gap:4px}

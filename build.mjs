@@ -1,6 +1,5 @@
 // Builds the static site into dist/. Run: node build.mjs
-// Real images: put them in images/ using the stand-in's name (any of jpg, png, webp, svg, gif).
-// They replace the low-resolution copy in stand-ins/ automatically.
+// To replace an image, save the new one in images/ under the same name (jpg, png, webp, svg or gif).
 import fs from 'node:fs';
 import path from 'node:path';
 import throwCase from './src/throw.mjs';
@@ -10,10 +9,9 @@ fs.rmSync(dist,{recursive:true,force:true}); fs.mkdirSync(at('dist/img'),{recurs
 fs.cpSync(at('fonts'),at('dist/fonts'),{recursive:true}); fs.copyFileSync(at('src/style.css'),at('dist/style.css'));
 
 const index=d=>Object.fromEntries(fs.readdirSync(at(d)).filter(f=>/\.(jpe?g|png|webp|svg|gif)$/i.test(f)).map(f=>[path.parse(f).name,at(d,f)]));
-const real=index('images'), temp=index('stand-ins'), missing=[];
+const real=index('images');
 const pic=(name,alt,ratio)=>{
-  const f=real[name]??temp[name]; if(!f) throw Error('No image called '+name);
-  if(!real[name]) missing.push(name);
+  const f=real[name]; if(!f) throw Error('No image called '+name);
   const out='img/'+path.basename(f); fs.copyFileSync(f,at('dist',out));
   const img=`<img src="${out}" alt="${alt}"${ratio?` style="aspect-ratio:1/${ratio}" loading="lazy"`:''}>`;
   // An animation with a NAME-still image shows the still to people who turn off motion.
@@ -48,7 +46,7 @@ page('index.html','Sydney Robertson, product designer','Work','Portfolio of Sydn
 `<h1 class="skip">Sydney Robertson, product designer</h1>
 <div class="tiles">
 ${tile('throw.html',`<div class="pic device">${pic('throw-hero','')}</div>`,'Throw Pottery Studio website')}
-${tile('chatbooks.html',`<div class="pic device screens">${['studio','smart','next'].map(n=>pic('chatbooks-hero-'+n,'')).join('')}</div>`,'Chatbooks catch-up flows')}
+${tile('chatbooks.html',`<div class="pic device screens">${[1,2,3].map(n=>pic('chatbooks-hero-'+n,'')).join('')}</div>`,'Chatbooks catch-up flows')}
 </div>`);
 
 page('throw.html','Throw pottery studio','Work','Case study on redesigning a pottery studio website: the problem, the solution, the outcome and what the designer learned. Includes a diagram of the old and new menus.',throwCase(pic));
@@ -67,4 +65,4 @@ for(const [key,title,alt] of [['illustration','Illustration','Illustration'],['c
   page(key+'.html',title,'Play',`${title} gallery: a three-column wall of images.`,
   `<h1 class="gallery-title">${title}</h1><div class="gallery">${galleries[key].map(c=>`<div>${c.map(([name,r])=>pic(`${key}-${name}`,`${alt} ${++n}`,r)).join('')}</div>`).join('')}</div>`);
 }
-console.log(`Built ${fs.readdirSync(dist).filter(f=>f.endsWith('.html')).length} pages. Images still using stand-ins: ${new Set(missing).size}`);
+console.log(`Built ${fs.readdirSync(dist).filter(f=>f.endsWith('.html')).length} pages.`);
