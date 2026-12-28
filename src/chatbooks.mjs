@@ -1,12 +1,11 @@
 // Case study: Chatbooks catch-up flows. Copy comes from the Figma frame "Case study 4".
-// CHECK: the headlines were read from a low-resolution preview of an older version, and the
-// Smart Select one is still to come. An empty headline is left off the page.
+// CHECK: the title, problem and outcome headlines come from an older version of the design.
 import {kicker,item,quote,rows} from './parts.mjs';
 const H={
   title:'People wanted their books. They were just behind.',
   problem:'Every month they waited, the pile got bigger and starting got harder.',
-  studio:'First, we took the work off her plate.',
-  smart:'',
+  studio:'First, we tried to do the work for her.',
+  smart:'What she wanted was an easier way to do the work',
   outcome:'More people printed with Smart Select. Studio users printed more books each.',
 };
 const FUNNEL=[['Opened',100,100],['Tapped start',58.2,45.2],['Picked a month',43.5,28],['Sent photos',24.6,12.5],['Made a book',22.2,12.4],['Printed',16.8,10.8]];
@@ -34,7 +33,7 @@ ${rows('stats',[['24,000+','Books printed in 90 days'],['16.8% | 10.8%','Print r
 <section class="stack"><p class="headline">${H.studio}</p>
 <div class="panel screens five">${['introduction','month picker','send photos','camera roll','confirmation'].map((n,i)=>pic('chatbooks-studio-'+(i+1),`Studio flow, step ${i+1}: ${n}`)).join('')}</div></section>
 <p>In its first two months, about 1 in 10 people who saw Studio printed a book. Handing over your photos is a big ask, and research backed up what I’d suspected: most people, even when they’re behind, don’t want someone else choosing their memories. So I designed a second flow built on how people already caught up, in bursts.</p>
-${H.smart?`<p class="headline">${H.smart}</p>`:''}
+<p class="headline">${H.smart}</p>
 <div class="pair">
 <div><div class="panel phone">${pic('chatbooks-smart-review','Smart Select review screen with a grid of chosen photos')}</div>${item('02-Smart Select: give her more control','Smart Select builds on how people already caught up: in bursts, several books in one sitting. She picks the months, the app finds her best photos for each one, and she keeps the final say.')}</div>
 <div><div class="panel phone">${pic('chatbooks-smart-next','Screen showing the next book ready to review')}</div>${item('03-Keep the momentum going','Research showed that progress carried people forward. When she finishes one book, the next is ready to review, so she never has to start over from the home screen.')}</div>
