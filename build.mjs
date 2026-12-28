@@ -36,7 +36,7 @@ const page=(file,title,current,desc,body)=>{
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><a class="logo" href="index.html" aria-label="Sydney Robertson, home">${pic('logo','')}</a><nav aria-label="Main">${link('index.html','Work')}${link('play.html','Play')}<span>Resume</span></nav></header>
+<header><nav aria-label="Main">${link('index.html','Work')}${link('play.html','Play')}<span>Resume</span></nav></header>
 <main id="main">${body}</main>
 ${next[file]?`<footer>${next[file]}</footer>
 `:''}</body>
@@ -45,7 +45,7 @@ ${next[file]?`<footer>${next[file]}</footer>
 
 const tile=(href,img,label)=>`<${href?`a href="${href}"`:'div'} class="tile"><div class="thumb">${img}</div><p>${label}</p></${href?'a':'div'}>`;
 page('index.html','Sydney Robertson, product designer','Work','Portfolio of Sydney Robertson, a product designer. The home page lists case studies as large image tiles, with links to a play section of illustration and ceramics. Minimal white layout with monospace text.',
-`<h1 class="intro headline">Hi, I’m Sydney Robertson, a product designer, and I like to make things easier to use.</h1>
+`<h1 class="skip">Sydney Robertson, product designer</h1>
 <div class="tiles">
 ${tile('throw.html',`<div class="pic device">${pic('throw-hero','')}</div>`,'Throw Pottery Studio website')}
 ${tile('chatbooks.html',`<div class="pic device screens">${['studio','smart','next'].map(n=>pic('chatbooks-hero-'+n,'')).join('')}</div>`,'Chatbooks catch-up flows')}
