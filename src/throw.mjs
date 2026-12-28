@@ -11,21 +11,23 @@ const OLD=[
  ['Pottery Memberships',['Our Pottery Memberships','mem'],['Class Pack','mem'],['Kiln Updates','off'],['Manage My Membership','sign'],['Glaze Range','off']],
  ['About Throw Art Studio',['Our History','off'],['Location','off'],["FAQ's",'off'],['Gift Cards','off'],['Work Here!','off'],['Throw Art Studio Reviews','off'],['Studio Calendar','off']]];
 function menuMap(){
-  let y=64,left='',lines='';
-  const ty=Object.fromEntries(NEW.map(([k],i)=>[k,80+i*68]));
+  // Drawn at the full 832px page width, with the spacing from Figma.
+  let y=72,left='',lines='';
+  const ty=Object.fromEntries(NEW.map(([k],i)=>[k,99+i*84.2]));
   for(const [head,...links] of OLD){
-    left+=`<text x="28" y="${y}" font-size="10" font-weight="700" fill="#000">${head}</text>`;y+=18;
+    left+=`<text x="84" y="${y}" font-size="11" font-weight="700" fill="#000">${head}</text>`;y+=21;
     for(const [name,k] of links){
-      left+=`<circle cx="31" cy="${y-3.5}" r="3" fill="${C[k]}"/><text x="42" y="${y}" font-size="10" fill="var(--body)">${name}</text>`;
-      lines+=`<path d="M212 ${y-3.5}C310 ${y-3.5} 310 ${ty[k]} 404 ${ty[k]}" stroke="${C[k]}"${k=='off'?' stroke-dasharray="2 3"':''}/>`;y+=18;
+      const c=(y-3.8).toFixed(1);
+      left+=`<circle cx="87.5" cy="${c}" r="3.5" fill="${C[k]}"/><text x="98" y="${y.toFixed(1)}" font-size="11" fill="var(--body)">${name}</text>`;
+      lines+=`<path d="M284 ${c}C395 ${c} 395 ${ty[k]} 510 ${ty[k]}" stroke="${C[k]}"${k=='off'?' stroke-dasharray="2 3"':''}/>`;y+=22.3;
     }
-    y+=16;
+    y+=14.7;
   }
-  const right=NEW.map(([k,n])=>{const t=ty[k],off=k=='off',w=off?216:n.length*7.35+36;
-    return `<rect x="412" y="${t-17}" width="${w}" height="${off?80:34}" rx="6" ${off?'fill="none" stroke="#b9b8ab" stroke-dasharray="4 3"':'fill="#fff"'}/><circle cx="425" cy="${t}" r="3.5" fill="${off?'#4a4a4a':C[k]}"/><text x="435" y="${t+4}" font-size="12" font-weight="700" fill="#000">${n}</text>`
-      +(off?`<text font-size="12" fill="var(--body)"><tspan x="422" y="${t+27}">Footer, home page, or</tspan><tspan x="422" y="${t+46}">chosen during booking</tspan></text>`:'')}).join('');
+  const right=NEW.map(([k,n])=>{const t=ty[k],off=k=='off',w=off?212:n.length*8.65+32;
+    return `<rect x="524" y="${t-20.5}" width="${w}" height="${off?96:41}" rx="7" ${off?'fill="none" stroke="#b9b8ab" stroke-dasharray="4 3"':'fill="#fff"'}/><circle cx="537" cy="${t}" r="4.5" fill="${off?'#4a4a4a':C[k]}"/><text x="547" y="${t+5}" font-size="14" font-weight="700" fill="#000">${n}</text>`
+      +(off?`<text font-size="14" fill="var(--body)"><tspan x="534" y="${t+34}">Footer, home page, or</tspan><tspan x="534" y="${t+57}">chosen during booking</tspan></text>`:'')}).join('');
   const list=NEW.map(([k,n])=>`<li><i style="background:${C[k]}"></i><strong>${n}</strong><ul>${OLD.flatMap(g=>g.slice(1)).filter(l=>l[1]==k).map(l=>`<li>${l[0]}</li>`).join('')}</ul></li>`).join('');
-  return `<div class="panel map"><svg viewBox="0 0 661 ${y+8}" role="img" aria-label="Diagram: 23 links in the old menu regrouped into five offerings and a sign in link, with nine links moved off the main navigation."><text x="28" y="38" font-size="12" fill="var(--body)">Old menu</text><text x="412" y="38" font-size="12" fill="var(--body)">New menu</text><g fill="none" stroke-width="1.2">${lines}</g>${left}${right}</svg><ul>${list}</ul></div>`;
+  return `<div class="panel map"><svg viewBox="0 0 832 728" role="img" aria-label="Diagram: 23 links in the old menu regrouped into five offerings and a sign in link, with nine links moved off the main navigation."><text x="84" y="42" font-size="14" fill="var(--body)">Old menu</text><text x="524" y="42" font-size="14" fill="var(--body)">New menu</text><g fill="none" stroke-width="1.2">${lines}</g>${left}${right}</svg><ul>${list}</ul></div>`;
 }
 
 export default pic=>`<article class="case">
