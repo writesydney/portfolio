@@ -101,6 +101,7 @@ body:has(.gallery){--column:1248px}   /* 50% wider than the other pages */
 .problems{display:grid;gap:40px}
 .problems>div,.pair{display:grid;grid-template-columns:1fr 1fr;gap:32px 24px}
 .problems .item{max-width:360px}
+.points{display:grid;gap:32px}
 blockquote{align-self:center;color:var(--ink)}
 blockquote p{font-style:italic}
 blockquote footer{all:unset;display:block;margin-top:5px;font-weight:700}
