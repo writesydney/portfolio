@@ -4,7 +4,7 @@ const quote=q=>said(`“${q}”`,'Old site tester');
 
 // Old menu link -> new menu entry
 const C={one:'#e9a23b',four:'#5aa9cf',mem:'#76a05a',kid:'#9a78d0',group:'#e2725b',sign:'#4a4a4a',off:'#b9b8ab'};
-const NEW=[['one','One-time pottery classes'],['four','4 week courses'],['mem','Memberships'],['kid','Kid courses'],['group','Group events'],['sign','Sign in'],['off','Off the main nav']];
+const NEW=[['one','One-time pottery classes'],['four','4 week courses'],['mem','Memberships'],['kid','Kids courses'],['group','Group events'],['sign','Sign in'],['off','Off the main nav']];
 const OLD=[
  ['Pottery Classes',['Pottery Wheel Experience','one'],['Pottery Date Night','one'],['Group Pottery Class','group'],['Pottery Courses','four'],['Pottery Classes','one'],['Pottery Bachelorette Party','group']],
  ['Lehi Classes',['lehi - Memberships','mem'],['lehi-kickstart','four'],['lehi - homeschool','kid'],['lehi - afterschool','kid'],['Lehi - Pottery Date Night','one']],
@@ -58,15 +58,15 @@ ${fade('menus',`<div class="row">${[1,2,3,4,5].map(i=>pic('throw-old-menu-'+i,`O
 
 <section>${kicker('The Solution','Fewer choices &amp; clearer answers')}${item('01-Decide what Throw sells','Before designing anything, I needed to know what Throw actually sold. The price list, staff FAQ and website disagreed in 19 places. I put it all in one doc, and JP and I resolved every conflict. That doc became the source of truth for every page I designed.')}</section>
 <section class="stack"><p class="headline">The first step was designing the part no one sees.</p>
-<p>Part of the doc JP and I worked through to resolve conflicting prices and policies, and to write down the ones that weren’t recorded anywhere.</p>
+<p>This is part of the doc JP and I worked through to resolve conflicting prices and policies, and to write down the ones that weren’t recorded anywhere.</p>
 <div class="panel doc">${pic('throw-conflicts','Table headed Conflicts to Resolve, comparing the price list, FAQ and website with the final decision')}</div></section>
-<section class="stack"><p>Next, I mapped how people usually get into pottery. A one-time class sparks interest, a 4-week course teaches the basics, and a membership is where people build skill. I proposed this as the site’s structure, and JP agreed. Kid courses and group events sit outside that path, but they bring in enough business to earn their own spot. The old menu’s 23 links became 5 offerings: the three-step path first, then the two specialty offerings.</p>${menuMap()}</section>
+<section class="stack"><p>Next, I mapped how people usually get into pottery. A one-time class sparks interest, a 4-week course teaches the basics, and a membership is where people build skill. I proposed this as the site’s structure, and JP agreed. Kids courses and group events sit outside that path, but they bring in enough business to earn their own spot. The old menu’s 23 links became 5 offerings: the three-step path first, then the two specialty offerings.</p>${menuMap()}</section>
 <div class="pair">
-<div>${fade('phone',pic('throw-class-page-before','Old booking page on a phone, a long block of text describing the class'),pic('throw-class-page','New class page on a phone, showing price, when, where and what is included'))}${item('02-Answer questions before people book','The old flow asked people to pick a time before they knew what the class was, so checkout had to explain everything. Now each class page covers the price, what’s included, when and where, before you book.')}</div>
+<div>${fade('phone',pic('throw-class-page-before','Old booking page on a phone, a long block of text describing the class'),pic('throw-class-page','New class page on a phone, showing price, when, where and what is included'))}${item('02-Answer questions before people book','Now each class page covers the price, what’s included, when and where, before you book.')}</div>
 <div>${fade('phone',pic('throw-membership-page-before','Old membership page on a phone, a form for booking a studio tour'),pic('throw-membership-page','New membership page on a phone, headed Choose your membership'))}${item('03-Online memberships','For the first time, people can buy a membership online. Once they sign in, members can book workshops, check kiln updates, and pause or cancel, all in one place.')}</div>
 </div>
 
-<section>${kicker('The Outcome','A site that answers your questions')}<p class="headline">People now understand what they are being sold and how to sign up</p></section>
+<section>${kicker('The Outcome','A site that answers your questions')}<p class="headline">People now understand what they are being sold and how to sign up.</p></section>
 <div class="points">
 ${item('01-Launched in November 2026','Bookings held steady through a full rebuild, and <strong>engagement rose from 42% to 50%</strong> in the first month.')}
 ${item('02-Every tester booked without help','On the old site, testers couldn’t tell the classes apart or buy a membership. On the new site, all five booked a one-time class and a 4-week course on their own.')}

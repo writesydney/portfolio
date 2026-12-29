@@ -5,7 +5,7 @@ const H={
   title:'People wanted their books. They were just behind.',
   problem:'Every month they waited, the pile got bigger and starting got harder.',
   studio:'First, we tried to do the work for her.',
-  smart:'What she wanted was an easier way to do the work',
+  smart:'What she wanted was an easier way to do the work.',
   outcome:'More people printed with Smart Select. Studio users printed more books each.',
 };
 const FUNNEL=[['Opened',100,100],['Tapped start',58.2,45.2],['Picked a month',43.5,28],['Sent photos',24.6,12.5],['Made a book',22.2,12.4],['Printed',16.8,10.8]];
@@ -16,7 +16,7 @@ const match=(a,b,c,cls)=>`<div class="match ${cls}"><p>${a}</p><i></i><p><strong
 export default pic=>`<article class="case">
 <div class="title"><p class="label">Chatbooks catch-up flows</p><h1 class="headline">${H.title}</h1></div>
 ${rows('facts',[['Role','Product Designer'],['Timeframe','2026'],['Skills','Product design, Interaction design, UX writing'],['Team','Marissa (PM), Nick (Dev iOS), Christie (Research), Heather (Data)']])}
-<p>Chatbooks subscribers earn a credit for a new photo book every month. When life gets busy, the credits pile up and so does the guilt. I designed two flows that help people catch up on several books at once. In Studio, a designer makes their books for them. In Smart Select, the app picks the photos and she has the final say.</p>
+<p>Chatbooks subscribers earn a credit for a new photo book every month. When life gets busy, the credits pile up and so does the guilt. I designed two flows that help people catch up on several books at once. In Studio, a designer makes their books for them. In Smart Select, the app picks the photos and they have the final say.</p>
 
 <div class="panel screens">${pic('chatbooks-hero-1','Smart Select introduction screen, headed Make your books in minutes')}${pic('chatbooks-hero-2','Screen for confirming which months to catch up on')}${pic('chatbooks-hero-3','Screen saying your books are ready to review')}</div>
 ${rows('stats',[['24,000+','Books printed in 90 days'],['16.8% | 10.8%','Print rate (Smart Select | Studio)'],['2.7 | 3.6','Books printed per person (Smart Select | Studio)'],['July | September','Studio launch | Smart Select launch']])}
@@ -32,13 +32,13 @@ ${rows('stats',[['24,000+','Books printed in 90 days'],['16.8% | 10.8%','Print r
 <section>${kicker('The Solution','Two ways to catch up')}${item('01-Studio: let someone else do it','Studio started as a Support team experiment: a real designer would make the books for subscribers who were behind. It showed early traction, so I was asked to design the flow. My hunch was that it wouldn’t work for most people. Our users wanted more control, not less, and handing your photos to a stranger is a big ask. In interviews, starting was the hard part, not the making. Still, I designed Studio to be as easy as possible to hand off: pick a month, send photos, and get a text when the draft is ready.')}</section>
 <section class="stack"><p class="headline">${H.studio}</p>
 <div class="panel screens five">${['introduction','month picker','send photos','camera roll','confirmation'].map((n,i)=>pic('chatbooks-studio-'+(i+1),`Studio flow, step ${i+1}: ${n}`)).join('')}</div></section>
-<p>In its first two months, about 1 in 10 people who saw Studio printed a book. Handing over your photos is a big ask, and research backed up what I’d suspected: most people, even when they’re behind, don’t want someone else choosing their memories. So I designed a second flow built on how people already caught up, in bursts.</p>
+<p>In its first two months, about 1 in 10 people who saw Studio printed a book. Research backed up what I’d suspected: most people, even when they’re behind, don’t want someone else choosing their memories. So I designed a second flow built on how people already caught up, in bursts.</p>
 <p class="headline">${H.smart}</p>
 <div class="pair">
 <div><div class="panel phone large">${pic('chatbooks-smart-review','Smart Select review screen with a grid of chosen photos')}</div>${item('02-Smart Select: give her more control','Smart Select builds on how people already caught up: in bursts, several books in one sitting. She picks the months, the app finds her best photos for each one, and she keeps the final say.')}</div>
 <div><div class="panel phone large">${pic('chatbooks-smart-next','Screen showing the next book ready to review')}</div>${item('03-Keep the momentum going','Research showed that progress carried people forward. When she finishes one book, the next is ready to review, so she never has to start over from the home screen.')}</div>
 </div>
-<section class="stack"><p>Once we had two different ways to catch up we suggested different ways to catch up based on how far someone was behind.</p>
+<section class="stack"><p>Once we had two ways to catch up, we suggested one based on how far behind someone was.</p>
 <div class="panel matches"><div class="match head"><p>How far behind</p><i></i><p>What we suggest</p></div>
 ${match('3–8 unused credits','Smart Select','The app picks, she approves','smart')}${match('9+ unused credits','Studio','A real designer makes them','studio')}</div></section>
 
@@ -58,7 +58,7 @@ ${item('Different backlogs need different help','Some people want it handled for
 ${item('Catch-up treats the symptom','The flows helped people clear their backlogs, but they only help once someone has already fallen behind. In interviews, starting was always the hard part.')}
 </div></section>
 
-<section>${kicker('What I’d do next','')}
+<section>${kicker('Next steps','What I’d do next')}
 <div class="pair">
 ${item('Find out why people leave on the first screen','More than 40% of Smart Select opens, and over half of Studio opens, end on the first screen. I’d talk to people who left to learn what they expected, or whether they just didn’t want the help we offered.')}
 ${item('Make starting easier, before anyone falls behind','If starting is the hard part, the biggest win is upstream: making every book easier to begin, so fewer people need to catch up at all.')}
