@@ -4,9 +4,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import throwCase from './src/throw.mjs';
 import chatbooksCase from './src/chatbooks.mjs';
+import about from './src/about.mjs';
 const root=import.meta.dirname, at=(...p)=>path.join(root,...p), dist=at('dist');
 fs.rmSync(dist,{recursive:true,force:true}); fs.mkdirSync(at('dist/img'),{recursive:true});
-fs.cpSync(at('fonts'),at('dist/fonts'),{recursive:true}); fs.copyFileSync(at('src/style.css'),at('dist/style.css'));
+fs.cpSync(at('fonts'),at('dist/fonts'),{recursive:true}); fs.cpSync(at('files'),dist,{recursive:true}); fs.copyFileSync(at('src/style.css'),at('dist/style.css'));
 
 const index=d=>Object.fromEntries(fs.readdirSync(at(d)).filter(f=>/\.(jpe?g|png|webp|svg|gif)$/i.test(f)).map(f=>[path.parse(f).name,at(d,f)]));
 const real=index('images');
@@ -34,7 +35,7 @@ const page=(file,title,current,desc,body)=>{
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><nav aria-label="Main">${link('index.html','Work')}${link('play.html','Play')}<span>Resume</span></nav></header>
+<header><nav aria-label="Main">${link('index.html','Work')}${link('play.html','Play')}${link('about.html','About')}</nav></header>
 <main id="main">${body}</main>
 ${next[file]?`<footer>${next[file]}</footer>
 `:''}</body>
@@ -58,6 +59,8 @@ page('play.html','Play','Play','Personal work from the portfolio: illustration a
 ${tile('illustration.html',`<div class="pic">${pic('play-illustration','')}</div>`,'Illustration and drawing')}
 ${tile('ceramics.html',`<div class="pic">${pic('play-ceramics','')}</div>`,'Ceramics')}
 </div>`);
+
+page('about.html','About Sydney Robertson','About','About Sydney Robertson, a product designer in Utah: how the designer works, contact links, a resume and life outside of design.',about(pic));
 
 const galleries=JSON.parse(fs.readFileSync(at('src/galleries.json'),'utf8'));
 for(const [key,title,alt] of [['illustration','Illustration','Illustration'],['ceramics','Ceramics','Ceramic work']]){

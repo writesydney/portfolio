@@ -28,10 +28,9 @@ header,main,footer{width:min(var(--column),100% - 2*var(--gutter));margin-inline
 
 header{position:relative;display:flex;justify-content:center;align-items:center;min-height:44px;margin-top:64px}
 nav{display:flex;gap:26px}
-nav a,nav span{padding:12px;text-decoration:none}
+nav a{padding:12px;text-decoration:none}
 nav a:hover{text-decoration:underline}
 nav [aria-current]{font-weight:700;color:var(--ink)}
-nav span{color:#767676}
 main{padding-bottom:120px}
 body>footer{text-align:right;margin-bottom:64px;padding-top:16px;border-top:1px solid var(--rule)}
 
@@ -62,6 +61,13 @@ body:has(.gallery){--column:1248px}   /* 50% wider than the other pages */
 .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3.4vw,24px);margin-top:32px;align-items:start}
 .gallery div{display:grid;gap:inherit}
 .gallery img{width:100%;object-fit:cover}
+
+/* About */
+.about{display:grid;gap:52px;margin-top:64px}
+.about>img{width:247px;justify-self:center}
+.about :is(h1,h2){font-size:inherit;line-height:inherit;margin-bottom:12px}
+.about a{white-space:nowrap}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,3.4vw,32px)}
 
 /* Case study */
 .case>*{margin-top:80px}
