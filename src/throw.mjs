@@ -77,7 +77,7 @@ ${fade('laptop',pic('throw-outcome-before','Old class page on a laptop, headed O
 
 <section>${kicker('Key takeaways','What I learned')}
 <div class="lessons"><div>
-${item('The website was a symptom','The confusing pages came from products and policies no one had decided. Helping JP simplify what Throw sells mattered more than any screen I designed.')}
+${item('Decisions came before design','The confusing pages came from products and policies no one had decided. Helping JP simplify what Throw sells mattered more than any screen I designed.')}
 ${item('Simple only lasts if someone owns it','The old site got messy one quick addition at a time, and the new one could too. Before I left, I wrote a guide for adding a class or changing a policy without breaking the structure. On my next project, I’ll decide who owns the site after launch in the first week, not the last.')}
 </div><div>
 ${item('Make simplicity a shared rule, not an opinion','With no PM, I also set scope, decided what made V1, and managed the client. The client had a steady stream of new ideas, and I was often the one arguing to keep things simple. Next time I’ll agree on goals and write down the reasons behind each decision up front, so “keep it simple” is something we all agreed to, not one person’s taste.')}
