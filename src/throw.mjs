@@ -31,7 +31,7 @@ function menuMap(){
 }
 
 export default pic=>`<article class="case">
-<div class="title"><p class="label">Throw pottery studio</p><h1 class="headline">The studio was simple. The website wasn’t.</h1></div>
+<div class="title"><p class="label">Throw pottery studio</p><h1 class="headline">The website wasn’t the problem. It was the symptom.</h1></div>
 <dl class="facts">
 <div><dt>Role</dt><dd>Product &amp; Brand Designer (Sole designer)</dd></div>
 <div><dt>Timeframe</dt><dd>Apr 2026-Dec 2026</dd></div>
