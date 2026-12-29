@@ -5,16 +5,18 @@ import path from 'node:path';
 import throwCase from './src/throw.mjs';
 import chatbooksCase from './src/chatbooks.mjs';
 import about from './src/about.mjs';
+import {viewer} from './src/viewer.mjs';
 const root=import.meta.dirname, at=(...p)=>path.join(root,...p), dist=at('dist');
 fs.rmSync(dist,{recursive:true,force:true}); fs.mkdirSync(at('dist/img'),{recursive:true});
 fs.cpSync(at('fonts'),at('dist/fonts'),{recursive:true}); fs.cpSync(at('files'),dist,{recursive:true}); fs.copyFileSync(at('src/style.css'),at('dist/style.css'));
 
 const index=d=>Object.fromEntries(fs.readdirSync(at(d)).filter(f=>/\.(jpe?g|png|webp|svg|gif)$/i.test(f)).map(f=>[path.parse(f).name,at(d,f)]));
-const real=index('images');
+const real=index('images'), large=index('images/large');
 const pic=(name,alt,ratio)=>{
   const f=real[name]; if(!f) throw Error('No image called '+name);
   const out='img/'+path.basename(f); fs.copyFileSync(f,at('dist',out));
-  const img=`<img src="${out}" alt="${alt}"${ratio?` style="aspect-ratio:1/${ratio}" loading="lazy"`:''}>`;
+  const big=large[name]; if(big) fs.cpSync(big,at('dist/large',path.basename(big)));
+  const img=`<img src="${out}" alt="${alt}"${big?` data-large="large/${path.basename(big)}"`:''}${ratio?` style="aspect-ratio:1/${ratio}" loading="lazy"`:''}>`;
   // An animation with a NAME-still image shows the still to people who turn off motion.
   const still=real[name+'-still']; if(!still) return img;
   fs.copyFileSync(still,at('dist/img',path.basename(still)));
@@ -38,7 +40,7 @@ const page=(file,title,current,desc,body)=>{
 <header><nav aria-label="Main">${link('index.html','Work')}${link('play.html','Play')}${link('about.html','About')}</nav></header>
 <main id="main">${body}</main>
 ${next[file]?`<footer>${next[file]}</footer>
-`:''}</body>
+`:''}${/^(index|play)/.test(file)?'':viewer+'\n'}</body>
 </html>
 `)};
 
