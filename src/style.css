@@ -50,7 +50,7 @@ h3,.label{font-size:inherit;line-height:inherit;font-weight:700}
 a.tile:hover p{text-decoration:underline;color:var(--ink)}
 /* The picture zooms inside its frame on hover. Change 1.02 for more or less zoom. */
 .thumb{overflow:hidden}
-.thumb .pic{transition:scale .6s cubic-bezier(.2,.7,.2,1)}
+.thumb .pic{transition:scale .9s cubic-bezier(.4,0,.2,1)}
 @media(hover:hover){a.tile:hover .pic{scale:1.02}}
 a.tile:focus-visible .pic{scale:1.02}
 @media(prefers-reduced-motion:reduce){.thumb .pic{transition:none;scale:none!important}}
