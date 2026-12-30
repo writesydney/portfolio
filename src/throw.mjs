@@ -1,5 +1,5 @@
 // Case study: Throw pottery studio. Copy comes from the Figma frame "Case study 1".
-import {kicker,item,quote as said,fade,fadeScript} from './parts.mjs';
+import {names,kicker,item,quote as said,fade,fadeScript} from './parts.mjs';
 const quote=q=>said(`“${q}”`,'Old site tester');
 
 // Old menu link -> new menu entry
@@ -50,7 +50,7 @@ function phoneMap(){
 }
 
 export default pic=>`<article class="case">
-<div class="title"><p class="label">Throw pottery studio</p><h1 class="headline">The website wasn’t the problem. It was the symptom.</h1></div>
+<div class="title"><p>${names.throw}</p><h1 class="headline">The website wasn’t the problem. It was the symptom.</h1></div>
 <dl class="facts">
 <div><dt>Role</dt><dd>Product &amp; Brand Designer (Sole designer)</dd></div>
 <div><dt>Timeframe</dt><dd>Apr 2026-Dec 2026</dd></div>

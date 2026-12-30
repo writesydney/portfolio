@@ -1,4 +1,6 @@
 // Building blocks shared by the case studies.
+// Project names, used above each case study, under the home page thumbnails and in the "Next" links.
+export const names={throw:'Throw studio <strong>website design</strong>',chatbooks:'Chatbooks <strong>Catch-up flows</strong>'};
 export const kicker=(a,b)=>`<div class="kicker"><h2>${a}</h2>${b?`<p>${b}</p>`:""}</div>`;
 export const item=(h,...p)=>`<div class="item"><h3>${h}</h3>${p.map(x=>`<p>${x}</p>`).join('')}</div>`;
 export const quote=(q,who)=>`<blockquote><p>${q}</p><footer>${who}</footer></blockquote>`;

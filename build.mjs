@@ -6,6 +6,7 @@ import {createHash} from 'node:crypto';
 import throwCase from './src/throw.mjs';
 import chatbooksCase from './src/chatbooks.mjs';
 import about from './src/about.mjs';
+import {names} from './src/parts.mjs';
 import {viewer} from './src/viewer.mjs';
 const root=import.meta.dirname, at=(...p)=>path.join(root,...p), dist=at('dist');
 fs.rmSync(dist,{recursive:true,force:true}); fs.mkdirSync(at('dist/img'),{recursive:true});
@@ -23,7 +24,7 @@ const pic=(name,alt,ratio)=>{
   fs.copyFileSync(still,at('dist/img',path.basename(still)));
   return `<picture><source media="(prefers-reduced-motion: reduce)" srcset="img/${path.basename(still)}">${img}</picture>`;
 };
-const next={'throw.html':'<a href="chatbooks.html">Next: Chatbooks catch-up flows</a>','chatbooks.html':'<a href="throw.html">Next: Throw Pottery Studio website</a>'};
+const next={'throw.html':`<a href="chatbooks.html">Next: ${names.chatbooks}</a>`,'chatbooks.html':`<a href="throw.html">Next: ${names.throw}</a>`};
 // The style file's address changes whenever its contents do, so browsers never pair a new page with old saved styles.
 const version=createHash('md5').update(fs.readFileSync(at('src/style.css'))).digest('hex').slice(0,8);
 const page=(file,title,current,desc,body)=>{
@@ -51,13 +52,13 @@ const tile=(href,img,label)=>`<${href?`a href="${href}"`:'div'} class="tile"><di
 page('index.html','Sydney Robertson, product designer','Work','Portfolio of Sydney Robertson, a product designer. The home page lists case studies as large image tiles, with links to a play section of illustration and ceramics. Minimal white layout with monospace text.',
 `<h1 class="skip">Sydney Robertson, product designer</h1>
 <div class="tiles">
-${tile('throw.html',`<div class="pic device">${pic('throw-hero','')}</div>`,'Throw Pottery Studio website')}
-${tile('chatbooks.html',`<div class="pic device screens">${[1,2,3].map(n=>pic('chatbooks-hero-'+n,'')).join('')}</div>`,'Chatbooks catch-up flows')}
+${tile('throw.html',`<div class="pic device">${pic('throw-hero','')}</div>`,names.throw)}
+${tile('chatbooks.html',`<div class="pic device screens">${[1,2,3].map(n=>pic('chatbooks-hero-'+n,'')).join('')}</div>`,names.chatbooks)}
 </div>`);
 
-page('throw.html','Throw pottery studio','Work','Case study on redesigning a pottery studio website: the problem, the solution, the outcome and what the designer learned. Includes a diagram of the old and new menus.',throwCase(pic));
+page('throw.html','Throw studio website design','Work','Case study on redesigning a pottery studio website: the problem, the solution, the outcome and what the designer learned. Includes a diagram of the old and new menus.',throwCase(pic));
 
-page('chatbooks.html','Chatbooks catch-up flows','Work','Case study on two app flows that help photo book subscribers catch up on unused credits: the problem, the solution, results as a bar chart, and what the designer learned.',chatbooksCase(pic));
+page('chatbooks.html','Chatbooks Catch-up flows','Work','Case study on two app flows that help photo book subscribers catch up on unused credits: the problem, the solution, results as a bar chart, and what the designer learned.',chatbooksCase(pic));
 
 page('play.html','Play','Play','Personal work from the portfolio: illustration and drawing, and ceramics, each opening a gallery.',
 `<h1 class="skip">Play</h1><div class="tiles">

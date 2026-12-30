@@ -1,6 +1,6 @@
 // Case study: Chatbooks catch-up flows. Copy comes from the Figma frame "Case study 4".
 // CHECK: the title, problem and outcome headlines come from an older version of the design.
-import {kicker,item,quote,rows} from './parts.mjs';
+import {names,kicker,item,quote,rows} from './parts.mjs';
 const H={
   title:'People wanted their books. They were just behind.',
   problem:'Every month they waited, the pile got bigger and starting got harder.',
@@ -14,7 +14,7 @@ const bar=(cls,name,v)=>`<div class="bar ${cls}"><i style="width:${v*.86}%"></i>
 const match=(a,b,c,cls)=>`<div class="match ${cls}"><p>${a}</p><i></i><p><strong>${b}</strong><br>${c}</p></div>`;
 
 export default pic=>`<article class="case">
-<div class="title"><p class="label">Chatbooks catch-up flows</p><h1 class="headline">${H.title}</h1></div>
+<div class="title"><p>${names.chatbooks}</p><h1 class="headline">${H.title}</h1></div>
 ${rows('facts',[['Role','Product Designer'],['Timeframe','2026'],['Skills','Product design, Interaction design, UX writing'],['Team','Marissa (PM), Nick (Dev iOS), Christie (Research), Heather (Data)']])}
 <p>Chatbooks subscribers earn a credit for a new photo book every month. When life gets busy, the credits pile up and so does the guilt. I designed two flows that help people catch up on several books at once. In Studio, a designer makes their books for them. In Smart Select, the app picks the photos and they have the final say.</p>
 
