@@ -37,7 +37,10 @@ body>footer{text-align:right;margin-bottom:64px;padding-top:16px;border-top:1px 
 
 h1,h2,h3,strong,dt{color:var(--ink)}
 h3,.label{font-size:inherit;line-height:inherit;font-weight:700}
-.headline{font:400 var(--headline)/1.2 var(--sans);color:var(--ink);max-width:685px;text-wrap:balance}
+.headline{font:400 var(--headline)/1.2 var(--sans);color:var(--ink);max-width:calc(685px + 1.1em);text-wrap:balance}
+/* A star before each big statement, with every line of text indented past it. */
+.case .headline{position:relative;padding-left:1.1em}
+.case .headline::before{content:"";position:absolute;left:0;top:.52lh;translate:0 -50%;width:.75em;aspect-ratio:16/17;background:url(img/star.svg) center/contain no-repeat}
 
 /* Work and Play */
 .tiles{display:grid;gap:52px;margin-top:64px}

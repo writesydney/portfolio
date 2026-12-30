@@ -10,7 +10,7 @@ import {names} from './src/parts.mjs';
 import {viewer} from './src/viewer.mjs';
 const root=import.meta.dirname, at=(...p)=>path.join(root,...p), dist=at('dist');
 fs.rmSync(dist,{recursive:true,force:true}); fs.mkdirSync(at('dist/img'),{recursive:true});
-fs.cpSync(at('fonts'),at('dist/fonts'),{recursive:true}); fs.cpSync(at('files'),dist,{recursive:true}); fs.copyFileSync(at('src/style.css'),at('dist/style.css'));
+fs.cpSync(at('fonts'),at('dist/fonts'),{recursive:true}); fs.cpSync(at('files'),dist,{recursive:true}); fs.copyFileSync(at('src/style.css'),at('dist/style.css')); fs.copyFileSync(at('images/star.svg'),at('dist/img/star.svg'));
 
 const index=d=>Object.fromEntries(fs.readdirSync(at(d)).filter(f=>/\.(jpe?g|png|webp|svg|gif)$/i.test(f)).map(f=>[path.parse(f).name,at(d,f)]));
 const real=index('images'), large=index('images/large');
