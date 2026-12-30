@@ -37,9 +37,9 @@ body>footer{text-align:right;margin-bottom:64px;padding-top:16px;border-top:1px 
 
 h1,h2,h3,strong,dt{color:var(--ink)}
 h3,.label{font-size:inherit;line-height:inherit;font-weight:700}
-.headline{font:400 var(--headline)/1.2 var(--sans);color:var(--ink);max-width:calc(685px + 1.1em);text-wrap:balance}
+.headline{font:400 var(--headline)/1.2 var(--sans);color:var(--ink);max-width:calc(685px + 1.3em);text-wrap:balance}
 /* A star before each big statement, with every line of text indented past it. */
-.case .headline{position:relative;padding-left:1.1em}
+.case .headline{position:relative;padding-left:1.3em}
 .case .headline::before{content:"";position:absolute;left:0;top:.52lh;translate:0 -50%;width:.75em;aspect-ratio:16/17;background:url(img/star.svg) center/contain no-repeat}
 
 /* Work and Play */
@@ -183,22 +183,22 @@ blockquote footer{all:unset;display:block;margin-top:5px;font-weight:700}
 
 /* Case studies on phones. Sizes and spacing come from the Figma mobile design. */
 @media(max-width:640px){
-  body:has(.case){--text:.75rem;--leading:1.6667;--headline:1.625rem;--section:80px}
+  body:has(.case){--text:.875rem;--leading:1.5714;--headline:1.625rem;--section:80px}
   body:has(.case) :is(header,body>footer){font-size:.875rem}
   .case>*{margin-top:80px}
   .case>.title{margin-top:40px}
   .case .headline{line-height:1.2308}
   .title .headline{margin-top:24px}
-  .facts div{grid-template-columns:1fr minmax(0,214px)}
-  /* Lets a section's name and subtitle share one line on most phones. */
-  .kicker{column-gap:clamp(5px,100vw - 2*var(--gutter) - 339px,16px)}
+  .facts div{grid-template-columns:clamp(84px,100vw - 2*var(--gutter) - 252px,136px) 1fr}
+  /* A section's name sits above its subtitle, the same way every time. */
+  .kicker{display:block}
   .case>.stats{margin:12px calc(-1*var(--gutter)) 0}
   .stats div{padding:16px var(--gutter)}
+  .stats dd{text-wrap:balance}
   .problems>div,.pair,.lessons{grid-template-columns:1fr}
   .problems .item{max-width:none}
   .problems,.problems>div,.lessons,.pair:has(>.item){gap:40px}
   .points,.pair{gap:24px}
-  blockquote p{font-size:.875rem;line-height:20px}
   .laptop{padding:28px 9%}
   .menus{padding:20px 6.5% 32px}.row img{width:17.12%}.menus .row{gap:3.6%}.menus .shots>img{width:19.9%}
   .doc{padding:24px 10.7% 0}
