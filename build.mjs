@@ -58,7 +58,7 @@ ${tile('chatbooks.html',`<div class="pic device screens">${[1,2,3].map(n=>pic('c
 
 page('throw.html','Throw studio website design','Work','Case study on redesigning a pottery studio website: the problem, the solution, the outcome and what the designer learned. Includes a diagram of the old and new menus.',throwCase(pic));
 
-page('chatbooks.html','Chatbooks Catch-up flows','Work','Case study on two app flows that help photo book subscribers catch up on unused credits: the problem, the solution, results as a bar chart, and what the designer learned.',chatbooksCase(pic));
+page('chatbooks.html','Chatbooks catch-up flows','Work','Case study on two app flows that help photo book subscribers catch up on unused credits: the problem, the solution, results as a bar chart, and what the designer learned.',chatbooksCase(pic));
 
 page('play.html','Play','Play','Personal work from the portfolio: illustration and drawing, and ceramics, each opening a gallery.',
 `<h1 class="skip">Play</h1><div class="tiles">
