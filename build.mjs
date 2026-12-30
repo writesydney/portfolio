@@ -2,6 +2,7 @@
 // To replace an image, save the new one in images/ under the same name (jpg, png, webp, svg or gif).
 import fs from 'node:fs';
 import path from 'node:path';
+import {createHash} from 'node:crypto';
 import throwCase from './src/throw.mjs';
 import chatbooksCase from './src/chatbooks.mjs';
 import about from './src/about.mjs';
@@ -23,6 +24,8 @@ const pic=(name,alt,ratio)=>{
   return `<picture><source media="(prefers-reduced-motion: reduce)" srcset="img/${path.basename(still)}">${img}</picture>`;
 };
 const next={'throw.html':'<a href="chatbooks.html">Next: Chatbooks catch-up flows</a>','chatbooks.html':'<a href="throw.html">Next: Throw Pottery Studio website</a>'};
+// The style file's address changes whenever its contents do, so browsers never pair a new page with old saved styles.
+const version=createHash('md5').update(fs.readFileSync(at('src/style.css'))).digest('hex').slice(0,8);
 const page=(file,title,current,desc,body)=>{
   const link=(href,t)=>`<a href="${href}"${t==current?' aria-current="page"':''}>${t}</a>`;
   fs.writeFileSync(at('dist',file),`<!DOCTYPE html>
@@ -33,7 +36,7 @@ const page=(file,title,current,desc,body)=>{
 <meta name="claude:search" content="${desc}">
 <meta name="description" content="${desc}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=${version}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
