@@ -5,7 +5,7 @@ export const quote=(q,who)=>`<blockquote><p>${q}</p><footer>${who}</footer></blo
 export const rows=(cls,list)=>`<dl class="${cls}">${list.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
 // Two images in one panel that fade back and forth. `images/NAME-before` pairs with `images/NAME`.
 export const fade=(cls,before,after)=>`<figure class="panel ${cls} fade" data-show="after"><div class="shots">${after}${before}</div><figcaption><button type="button" aria-label="Showing after. Switch to before."><span>After</span><span>Before</span></button></figcaption></figure>`;
-// Fades while on screen. A click or tap anywhere on the panel switches it and stays there until it is scrolled away.
+// Fades while on screen, starting with the After. A click or tap anywhere on the panel switches it and stays there until it is scrolled away.
 // No automatic fading if motion is turned off.
 export const fadeScript=`<script>
 (()=>{
@@ -15,9 +15,11 @@ export const fadeScript=`<script>
     let timer;const other=()=>f.dataset.show=='before'?'after':'before';
     const show=to=>{f.dataset.show=to;f.querySelector('button').setAttribute('aria-label','Showing '+to+'. Switch to '+other()+'.')};
     const run=to=>{show(to);clearTimeout(timer);timer=setTimeout(()=>run(other()),to=='before'?BEFORE:AFTER)};
-    f.addEventListener('enter',()=>{if(!still.matches)run('before')});
-    f.addEventListener('leave',()=>clearTimeout(timer));
-    f.addEventListener('click',()=>{clearTimeout(timer);show(other())});
+    // Always opens on the After, and only starts counting once that image has loaded.
+    const after=f.querySelector('.shots').lastElementChild.previousElementSibling,img=after.matches('img')?after:after.querySelector('img');let seen=false;
+    f.addEventListener('enter',()=>{seen=true;show('after');if(still.matches)return;const go=()=>{if(seen&&f.dataset.show=='after'&&!f.dataset.held)run('after')};img.complete?go():img.addEventListener('load',go,{once:true})});
+    f.addEventListener('leave',()=>{seen=false;delete f.dataset.held;clearTimeout(timer)});
+    f.addEventListener('click',()=>{f.dataset.held=1;clearTimeout(timer);show(other())});
     watch.observe(f);
   });
 })();
