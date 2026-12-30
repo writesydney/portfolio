@@ -30,24 +30,23 @@ function menuMap(){
   const big=`<svg class="wide" viewBox="0 0 832 728" role="img" aria-label="${MAP_LABEL}"><text x="84" y="42" font-size="14" fill="var(--body)">Old menu</text><text x="524" y="42" font-size="14" fill="var(--body)">New menu</text><g fill="none" stroke-width="1.2">${lines}</g>${left}${right}</svg>`;
   return `<div class="panel map">${big}${phoneMap()}</div>`;
 }
-// The same diagram redrawn for phones, so the labels stay readable.
+// The same diagram redrawn for phones, so the labels stay readable. No lines: the dot colors show what went where.
 function phoneMap(){
-  let y=52,left='',lines='';
+  let y=52,left='';
   const ROW=16,X=236,ty=Object.fromEntries(NEW.map(([k],i)=>[k, 64+i*67]));
   for(const [head,...links] of OLD){
     left+=`<text x="14" y="${y}" font-size="9" font-weight="700" fill="#000">${head}</text>`;y+=ROW;
     for(const [name,k] of links){
       const c=y-3;
-      left+=`<circle cx="17" cy="${c}" r="2.5" fill="${C[k]}"/><text x="24" y="${y}" font-size="9" fill="var(--body)">${name}</text>`;
-      lines+=`<path d="M170 ${c}C208 ${c} 204 ${ty[k]} ${X-6} ${ty[k]}" stroke="${C[k]}"${k=='off'?' stroke-dasharray="2 3"':''}/>`;y+=ROW;
+      left+=`<circle cx="17" cy="${c}" r="2.5" fill="${C[k]}"/><text x="24" y="${y}" font-size="9" fill="var(--body)">${name}</text>`;y+=ROW;
     }
     y+=10;
   }
   const split={one:['One-time','pottery classes'],off:['Off the main nav','Footer, home','page, or chosen','during booking']};
   const right=NEW.map(([k,n])=>{const t=ty[k],off=k=='off',[a,...more]=split[k]||[n],w=Math.max(a.length,...more.map(m=>m.length))*5.52+22,h=18+more.length*13+8;
-    return `<rect x="${X}" y="${t-13}" width="${w}" height="${h}" rx="5" ${off?'fill="none" stroke="#b9b8ab" stroke-dasharray="4 3"':'fill="#fff"'}/><circle cx="${X+8}" cy="${t}" r="3" fill="${off?'#4a4a4a':C[k]}"/><text font-size="9" font-weight="700" fill="#000"><tspan x="${X+15}" y="${t+3}">${a}</tspan>${off?'':more.map((m,i)=>`<tspan x="${X+15}" y="${t+16+i*13}">${m}</tspan>`).join('')}</text>`
+    return `<rect x="${X}" y="${t-13}" width="${w}" height="${h}" rx="5" ${off?'fill="none" stroke="#b9b8ab" stroke-dasharray="4 3"':'fill="#fff"'}/><circle cx="${X+8}" cy="${t}" r="3" fill="${C[k]}"/><text font-size="9" font-weight="700" fill="#000"><tspan x="${X+15}" y="${t+3}">${a}</tspan>${off?'':more.map((m,i)=>`<tspan x="${X+15}" y="${t+16+i*13}">${m}</tspan>`).join('')}</text>`
       +(off?`<text font-size="9" fill="var(--body)">${more.map((m,i)=>`<tspan x="${X+8}" y="${t+16+i*13}">${m}</tspan>`).join('')}</text>`:'')}).join('');
-  return `<svg class="narrow" viewBox="0 0 354 ${y+10}" role="img" aria-label="${MAP_LABEL}"><text x="14" y="28" font-size="11" fill="var(--body)">Old menu</text><text x="${X}" y="28" font-size="11" fill="var(--body)">New menu</text><g fill="none" stroke-width="1">${lines}</g>${left}${right}</svg>`;
+  return `<svg class="narrow" viewBox="0 0 354 ${y+10}" role="img" aria-label="${MAP_LABEL}"><text x="14" y="28" font-size="11" fill="var(--body)">Old menu</text><text x="${X}" y="28" font-size="11" fill="var(--body)">New menu</text>${left}${right}</svg>`;
 }
 
 export default pic=>`<article class="case">
