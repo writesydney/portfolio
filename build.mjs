@@ -41,7 +41,7 @@ const page=(file,title,current,desc,body)=>{
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><nav aria-label="Main">${link('index.html','Work')}${link('play.html','Play')}${link('about.html','About')}</nav></header>
+<header><a class="logo" href="index.html" aria-label="Sydney Robertson, home">${pic('logo','')}</a><nav aria-label="Main">${link('index.html','Work')}${link('play.html','Play')}${link('about.html','About')}</nav></header>
 <main id="main">${body}</main>
 ${next[file]?`<footer>${next[file]}</footer>
 `:''}${/^(index|play)/.test(file)?'':viewer+'\n'}</body>

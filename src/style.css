@@ -26,11 +26,12 @@ a{color:inherit;text-underline-offset:4px}
 .skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:#fff;z-index:1}
 header,main,footer{width:min(var(--column),100% - 2*var(--gutter));margin-inline:auto}
 
-header{position:relative;display:flex;justify-content:center;align-items:center;min-height:44px;margin-top:64px}
-nav{display:flex;gap:26px}
+/* Logo on the left, links on the right, both lined up with the edges of the page content. */
+header{display:flex;justify-content:space-between;align-items:center;margin-top:56px}
+.logo img{height:56px;width:auto}
+nav{display:flex;margin-right:-12px}
 nav a{padding:12px;text-decoration:none}
-nav a:hover{text-decoration:underline}
-nav [aria-current]{font-weight:700;color:var(--ink)}
+nav :is(a:hover,[aria-current]){text-decoration:underline;color:var(--ink)}
 main{padding-bottom:120px}
 body>footer{text-align:right;margin-bottom:64px;padding-top:16px;border-top:1px solid var(--rule)}
 
@@ -173,13 +174,13 @@ blockquote footer{all:unset;display:block;margin-top:5px;font-weight:700}
   .matches,.funnel{padding:24px 20px}
   .match{grid-template-columns:1fr}.match i{width:2px;height:16px;margin-left:24px}.match.head{display:none}
   .step{grid-template-columns:1fr;gap:4px}
-  header{margin-top:24px}
-  nav{gap:0}
+  :root{--gutter:clamp(16px,(100vw - 330px)/3,24px)}
+  header{margin-top:20px}
 }
 
 /* Case studies on phones. Sizes and spacing come from the Figma mobile design. */
 @media(max-width:640px){
-  body:has(.case){--text:.75rem;--leading:1.6667;--headline:1.375rem;--section:80px;--gutter:clamp(16px,(100vw - 330px)/3,24px)}
+  body:has(.case){--text:.75rem;--leading:1.6667;--headline:1.375rem;--section:80px}
   body:has(.case) :is(header,body>footer){font-size:.875rem}
   .case>*{margin-top:80px}
   .case>.title{margin-top:40px}
