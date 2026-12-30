@@ -52,9 +52,9 @@ function phoneMap(){
 export default pic=>`<article class="case">
 <div class="title"><p>${names.throw}</p><h1 class="headline">The website wasn’t the problem. It was the symptom.</h1></div>
 <dl class="facts">
-<div><dt>Role</dt><dd>Product &amp; Brand Designer (Sole designer)</dd></div>
+<div><dt>Role</dt><dd>Product &amp; Brand Designer</dd></div>
 <div><dt>Timeframe</dt><dd>Apr 2026-Dec 2026</dd></div>
-<div><dt>Skills</dt><dd>Brand strategy, Information architecture, Product design, Web design</dd></div>
+<div><dt>Skills</dt><dd>Brand strategy, Information architecture, Web design</dd></div>
 <div><dt>Team</dt><dd>JP (Owner), Sam (Engineering)</dd></div>
 </dl>
 <p>Throw is a pottery studio that started in a garage and grew to two locations, in Provo and Lehi, Utah. Just before the second studio opened, JP, the owner, realized his website was getting unruly. Pages had been added as each need came up, until the site was a patchwork quilt. Customers couldn’t tell what to book or how to become a member. I designed a new website, booking flow and member portal. Now new customers understand what Throw sells and how to book, and members can join and manage their memberships online. It launched in November 2026.</p>
