@@ -28,7 +28,7 @@ header,main,footer{width:min(var(--column),100% - 2*var(--gutter));margin-inline
 
 /* Logo on the left, links on the right, both lined up with the edges of the page content. */
 header{display:flex;justify-content:space-between;align-items:center;margin-top:56px}
-.logo img{height:44px;width:auto}
+.logo img{height:36px;width:auto}
 nav{display:flex;margin-right:-12px}
 nav a{padding:12px;text-decoration:none}
 nav :is(a:hover,[aria-current]){text-decoration:underline;color:var(--ink)}
@@ -59,8 +59,9 @@ a.tile:focus-visible .pic{scale:1.02}
 @media(prefers-reduced-motion:reduce){.thumb .pic{transition:none;scale:none!important}}
 
 /* Galleries */
-body:has(.gallery){--column:1248px}   /* 50% wider than the other pages */
-@media(min-width:641px){body:has(.gallery){--gutter:32px}}
+/* The images run 50% wider than the other pages; the navigation stays where it always is. */
+main:has(.gallery){--column:1248px}
+@media(min-width:961px){main:has(.gallery){--gutter:32px}}
 .gallery-title{margin-top:36px;font-size:inherit;font-weight:400;color:var(--body)}
 .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3.4vw,24px);margin-top:32px;align-items:start}
 .gallery div{display:grid;gap:inherit}
