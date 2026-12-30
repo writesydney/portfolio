@@ -50,7 +50,7 @@ function phoneMap(){
 }
 
 export default pic=>`<article class="case">
-<div class="title"><p>${names.throw}</p><h1 class="headline">The website wasn’t the problem. It was the symptom.</h1></div>
+<div class="title"><p>${names.throw}</p><h1 class="headline">The website wasn’t the problem. <span class="keep">It was the symptom.</span></h1></div>
 <dl class="facts">
 <div><dt>Role</dt><dd>Product &amp; Brand Designer</dd></div>
 <div><dt>Timeframe</dt><dd>Apr 2026-Dec 2026</dd></div>
