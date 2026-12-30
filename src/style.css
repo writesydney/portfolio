@@ -28,7 +28,7 @@ header,main,footer{width:min(var(--column),100% - 2*var(--gutter));margin-inline
 
 /* Logo on the left, links on the right, both lined up with the edges of the page content. */
 header{display:flex;justify-content:space-between;align-items:center;margin-top:56px}
-.logo img{height:56px;width:auto}
+.logo img{height:44px;width:auto}
 nav{display:flex;margin-right:-12px}
 nav a{padding:12px;text-decoration:none}
 nav :is(a:hover,[aria-current]){text-decoration:underline;color:var(--ink)}
