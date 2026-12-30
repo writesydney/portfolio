@@ -53,13 +53,13 @@ ${item('04-Backlogs got smaller','42.5% of behind subscribers who opened a flow 
 </div>
 
 <section>${kicker('Key takeaways','What I learned')}
-<div class="pair">
+<div class="points">
 ${item('Different backlogs need different help','Some people want it handled for them. Others want a head start and the final say. Designing for both worked better than looking for one perfect flow.')}
 ${item('Catch-up treats the symptom','The flows helped people clear their backlogs, but they only help once someone has already fallen behind. In interviews, starting was always the hard part.')}
 </div></section>
 
 <section>${kicker('Next steps','What I’d do next')}
-<div class="pair">
+<div class="points">
 ${item('Find out why people leave on the first screen','More than 40% of Smart Select opens, and over half of Studio opens, end on the first screen. I’d talk to people who left to learn what they expected, or whether they just didn’t want the help we offered.')}
 ${item('Make starting easier, before anyone falls behind','If starting is the hard part, the biggest win is upstream: making every book easier to begin, so fewer people need to catch up at all.')}
 </div></section>

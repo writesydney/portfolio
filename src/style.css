@@ -117,7 +117,7 @@ html:has(.viewer[open]){overflow:hidden}
 .kicker{display:flex;flex-wrap:wrap;gap:0 16px}
 .kicker h2{font-size:inherit;line-height:inherit}
 .kicker+.headline{margin-top:24px}
-.kicker+:is(.item,.pair){margin-top:24px}
+.kicker+:is(.item,.pair,.points){margin-top:24px}
 .item h3+p{margin-top:8px}
 .item p+p{margin-top:16px}
 .menus{padding:48px 6.5%}.menus .shots{width:100%;justify-items:center}
@@ -139,8 +139,6 @@ blockquote footer{all:unset;display:block;margin-top:5px;font-weight:700}
 .phone{height:380px}.phone img{width:144px}
 .phone.large{height:auto;padding:7.3% 24%}.phone.large img{width:100%}
 .phone+.item{margin-top:24px}
-.lessons{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:24px}
-.lessons>div{display:grid;gap:32px;align-content:start}
 
 .map{padding:0}
 .map svg{display:block;width:100%;height:auto;font-family:var(--mono)}
@@ -195,9 +193,9 @@ blockquote footer{all:unset;display:block;margin-top:5px;font-weight:700}
   .case>.stats{margin:12px calc(-1*var(--gutter)) 0}
   .stats div{padding:16px var(--gutter)}
   .stats dd{text-wrap:balance}
-  .problems>div,.pair,.lessons{grid-template-columns:1fr}
+  .problems>div,.pair{grid-template-columns:1fr}
   .problems .item{max-width:none}
-  .problems,.problems>div,.lessons,.pair:has(>.item){gap:40px}
+  .problems,.problems>div,.pair:has(>.item){gap:40px}
   .points,.pair{gap:24px}
   .laptop{padding:28px 9%}
   .menus{padding:20px 6.5% 32px}.row img{width:17.12%}.menus .row{gap:3.6%}.menus .shots>img{width:19.9%}
@@ -205,7 +203,4 @@ blockquote footer{all:unset;display:block;margin-top:5px;font-weight:700}
   .phone{height:auto;padding:46px 0}.phone img{width:160px}
   .fade button{padding:0 12px 8px;font-size:.625rem;line-height:16px}
   .map .wide{display:none}.map .narrow{display:block;max-width:440px;margin:auto}
-  /* Reads across the two desktop columns, as in the design. */
-  .lessons>div{display:contents}
-  .lessons>div:first-child .item+.item{order:1}
 }

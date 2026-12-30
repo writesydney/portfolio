@@ -95,18 +95,16 @@ ${item('04-Membership went online','6 people joined online in the first 4 weeks,
 ${fade('laptop',pic('throw-outcome-before','Old class page on a laptop, headed Our Provo Pottery Classes, with paragraphs of small text'),pic('throw-outcome','New Throw home page on a laptop, showing pottery class, course and membership cards'))}
 
 <section>${kicker('Key takeaways','What I learned')}
-<div class="lessons"><div>
+<div class="points">
 ${item('Decisions came before design','The confusing pages came from products and policies no one had decided. Helping JP simplify what Throw sells mattered more than any screen I designed.')}
-${item('Simple only lasts if someone owns it','The old site got messy one quick addition at a time, and the new one could too. Before I left, I wrote a guide for adding a class or changing a policy without breaking the structure. On my next project, I’ll decide who owns the site after launch in the first week, not the last.')}
-</div><div>
 ${item('Make simplicity a shared rule, not an opinion','With no PM, I also set scope, decided what made V1, and managed the client. The client had a steady stream of new ideas, and I was often the one arguing to keep things simple. Next time I’ll agree on goals and write down the reasons behind each decision up front, so “keep it simple” is something we all agreed to, not one person’s taste.')}
-</div></div></section>
+${item('Simple only lasts if someone owns it','The old site got messy one quick addition at a time, and the new one could too. Before I left, I wrote a guide for adding a class or changing a policy without breaking the structure. On my next project, I’ll decide who owns the site after launch in the first week, not the last.')}
+</div></section>
 
 <section>${kicker('Next steps','What I’d do if I was still on the project')}
-<div class="lessons"><div>
+<div class="points">
 ${item('Onboard new members','Before I left, I designed member portal screens that guide new members through their first steps, like booking a free private lesson. Keeping members coming back is the problem I’d most like to keep working on.')}
-${item('Let people reschedule, not only cancel','Customers ask for it often, especially for 4-week courses. I’d explore how to let them move a booking themselves.')}
-</div><div>
 ${item('Fix pickup notifications','“Are my pieces ready?” is the second most common customer question and a clear pain point in their experience.')}
-</div></div></section>
+${item('Let people reschedule, not only cancel','Customers ask for it often, especially for 4-week courses. I’d explore how to let them move a booking themselves.')}
+</div></section>
 </article>${fadeScript}`;
