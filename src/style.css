@@ -127,6 +127,7 @@ html:has(.viewer[open]){overflow:hidden}
 .points{display:grid;gap:32px}
 blockquote{align-self:center}
 blockquote p{font-style:italic}
+.keep{white-space:nowrap}
 blockquote footer{all:unset;display:block;margin-top:5px;font-weight:700}
 .doc{padding:45px 10.7% 0;overflow:hidden}.doc img{width:100%}
 .stack .headline{max-width:none}
@@ -193,7 +194,8 @@ blockquote footer{all:unset;display:block;margin-top:5px;font-weight:700}
   .problems .item{max-width:none}
   .problems,.problems>div,.lessons,.pair:has(>.item){gap:40px}
   .points,.pair{gap:24px}
-  blockquote p{font-size:1rem;line-height:24px}
+  blockquote p{font-size:1.125rem;line-height:26px;text-wrap:pretty}
+  blockquote footer{margin-top:8px}
   .laptop{padding:28px 9%}
   .menus{padding:20px 6.5% 32px}.row img{width:17.12%}.menus .row{gap:3.6%}.menus .shots>img{width:19.9%}
   .doc{padding:24px 10.7% 0}

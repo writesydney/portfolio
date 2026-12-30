@@ -70,7 +70,7 @@ ${fade('laptop',pic('throw-hero-before','The old Throw home page on a laptop, he
 <section>${kicker('The Problem','Customers couldn’t tell where to go')}<p class="headline">The site was complex because Throw had added to it, piece by piece, as the business grew.</p></section>
 ${fade('menus',`<div class="row">${[1,2,3,4,5].map(i=>pic('throw-old-menu-'+i,`Old Throw mobile menu, screen ${i} of 5`)).join('')}</div>`,pic('throw-menu','New Throw mobile menu on one screen: One-time pottery classes, 4 week courses, Memberships, Kids courses, Group events and Sign in'))}
 <div class="problems">
-<div>${item('01-Same class, different name','Users couldn’t tell what to book, because one class was listed under as many as four different names.')}${quote('I didn’t know that a Pottery Wheel Experience was a one-time class.')}</div>
+<div>${item('01-Same class, different name','Users couldn’t tell what to book, because one class was listed under as many as four different names.')}${quote('I didn’t know that a Pottery Wheel Experience was a <span class="keep">one-time</span> class.')}</div>
 <div>${item('02-You booked before you knew the details','The site had people pick a day and time before they knew what a class involved. So checkout tried to explain everything in long blocks of text, and some of it contradicted itself.')}${quote('So clay is included, but I pay for it in the studio? Is it included or not?')}</div>
 <div>${item('03-You had to call or visit to join','Memberships are Throw’s biggest source of revenue, but you couldn’t buy one online. Every new member depended on staff answering a call or a message.')}${quote('Oh, I can’t buy a membership here?')}</div>
 </div>
