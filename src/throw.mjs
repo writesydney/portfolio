@@ -10,6 +10,7 @@ const OLD=[
  ['Lehi Classes',['lehi - Memberships','mem'],['lehi-kickstart','four'],['lehi - homeschool','kid'],['lehi - afterschool','kid'],['Lehi - Pottery Date Night','one']],
  ['Pottery Memberships',['Our Pottery Memberships','mem'],['Class Pack','mem'],['Kiln Updates','off'],['Manage My Membership','sign'],['Glaze Range','off']],
  ['About Throw Art Studio',['Our History','off'],['Location','off'],["FAQ's",'off'],['Gift Cards','off'],['Work Here!','off'],['Throw Art Studio Reviews','off'],['Studio Calendar','off']]];
+const MAP_LABEL='Diagram: 23 links in the old menu regrouped into five offerings and a sign in link, with nine links moved off the main navigation.';
 function menuMap(){
   // Drawn at the full 832px page width, with the spacing from Figma.
   let y=72,left='',lines='';
@@ -26,8 +27,27 @@ function menuMap(){
   const right=NEW.map(([k,n])=>{const t=ty[k],off=k=='off',w=off?212:n.length*8.65+32;
     return `<rect x="524" y="${t-20.5}" width="${w}" height="${off?96:41}" rx="7" ${off?'fill="none" stroke="#b9b8ab" stroke-dasharray="4 3"':'fill="#fff"'}/><circle cx="537" cy="${t}" r="4.5" fill="${off?'#4a4a4a':C[k]}"/><text x="547" y="${t+5}" font-size="14" font-weight="700" fill="#000">${n}</text>`
       +(off?`<text font-size="14" fill="var(--body)"><tspan x="534" y="${t+34}">Footer, home page, or</tspan><tspan x="534" y="${t+57}">chosen during booking</tspan></text>`:'')}).join('');
-  const list=NEW.map(([k,n])=>`<li><i style="background:${C[k]}"></i><strong>${n}</strong><ul>${OLD.flatMap(g=>g.slice(1)).filter(l=>l[1]==k).map(l=>`<li>${l[0]}</li>`).join('')}</ul></li>`).join('');
-  return `<div class="panel map"><svg viewBox="0 0 832 728" role="img" aria-label="Diagram: 23 links in the old menu regrouped into five offerings and a sign in link, with nine links moved off the main navigation."><text x="84" y="42" font-size="14" fill="var(--body)">Old menu</text><text x="524" y="42" font-size="14" fill="var(--body)">New menu</text><g fill="none" stroke-width="1.2">${lines}</g>${left}${right}</svg><ul>${list}</ul></div>`;
+  const big=`<svg class="wide" viewBox="0 0 832 728" role="img" aria-label="${MAP_LABEL}"><text x="84" y="42" font-size="14" fill="var(--body)">Old menu</text><text x="524" y="42" font-size="14" fill="var(--body)">New menu</text><g fill="none" stroke-width="1.2">${lines}</g>${left}${right}</svg>`;
+  return `<div class="panel map">${big}${phoneMap()}</div>`;
+}
+// The same diagram redrawn for phones, so the labels stay readable.
+function phoneMap(){
+  let y=52,left='',lines='';
+  const ROW=16,X=236,ty=Object.fromEntries(NEW.map(([k],i)=>[k, 64+i*67]));
+  for(const [head,...links] of OLD){
+    left+=`<text x="14" y="${y}" font-size="9" font-weight="700" fill="#000">${head}</text>`;y+=ROW;
+    for(const [name,k] of links){
+      const c=y-3;
+      left+=`<circle cx="17" cy="${c}" r="2.5" fill="${C[k]}"/><text x="24" y="${y}" font-size="9" fill="var(--body)">${name}</text>`;
+      lines+=`<path d="M170 ${c}C208 ${c} 204 ${ty[k]} ${X-6} ${ty[k]}" stroke="${C[k]}"${k=='off'?' stroke-dasharray="2 3"':''}/>`;y+=ROW;
+    }
+    y+=10;
+  }
+  const split={one:['One-time','pottery classes'],off:['Off the main nav','Footer, home','page, or chosen','during booking']};
+  const right=NEW.map(([k,n])=>{const t=ty[k],off=k=='off',[a,...more]=split[k]||[n],w=Math.max(a.length,...more.map(m=>m.length))*5.52+22,h=18+more.length*13+8;
+    return `<rect x="${X}" y="${t-13}" width="${w}" height="${h}" rx="5" ${off?'fill="none" stroke="#b9b8ab" stroke-dasharray="4 3"':'fill="#fff"'}/><circle cx="${X+8}" cy="${t}" r="3" fill="${off?'#4a4a4a':C[k]}"/><text font-size="9" font-weight="700" fill="#000"><tspan x="${X+15}" y="${t+3}">${a}</tspan>${off?'':more.map((m,i)=>`<tspan x="${X+15}" y="${t+16+i*13}">${m}</tspan>`).join('')}</text>`
+      +(off?`<text font-size="9" fill="var(--body)">${more.map((m,i)=>`<tspan x="${X+8}" y="${t+16+i*13}">${m}</tspan>`).join('')}</text>`:'')}).join('');
+  return `<svg class="narrow" viewBox="0 0 354 ${y+10}" role="img" aria-label="${MAP_LABEL}"><text x="14" y="28" font-size="11" fill="var(--body)">Old menu</text><text x="${X}" y="28" font-size="11" fill="var(--body)">New menu</text><g fill="none" stroke-width="1">${lines}</g>${left}${right}</svg>`;
 }
 
 export default pic=>`<article class="case">

@@ -139,8 +139,7 @@ blockquote footer{all:unset;display:block;margin-top:5px;font-weight:700}
 
 .map{padding:0}
 .map svg{display:block;width:100%;height:auto;font-family:var(--mono)}
-.map ul{display:none;list-style:none}
-.map li ul{display:block;margin:4px 0 0 20px}
+.map .narrow{display:none}
 
 /* Chatbooks */
 .panel,.tile{--smart:#1b7a6e;--studio:#5557c8}
@@ -167,14 +166,6 @@ blockquote footer{all:unset;display:block;margin-top:5px;font-weight:700}
 
 @media(prefers-reduced-motion:reduce){.fade :is(.shots>*,span){transition:none}}
 
-/* The menu diagram becomes a list before its text gets too small to read. */
-@media(max-width:780px){
-  .map{padding:24px 20px;display:block}
-  .map svg{display:none}
-  .map>ul{display:grid;gap:20px}
-  .map i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:12px}
-}
-
 @media(max-width:640px){
   .screens{padding:28px 5%;gap:3%}
   .backlog img{width:56%}
@@ -183,12 +174,33 @@ blockquote footer{all:unset;display:block;margin-top:5px;font-weight:700}
   .step{grid-template-columns:1fr;gap:4px}
   header{margin-top:24px}
   nav{gap:0}
-  .facts div,.problems>div,.pair,.lessons{grid-template-columns:1fr}
-  .facts,.case>.title+.facts{margin-top:48px!important}
-  .case>*{margin-top:64px}
-  .laptop{padding:32px 6% 52px}
-  .menus{padding:44px 4%}.menus .row{gap:2%}.row img{width:18.4%}.menus .shots>img{width:19.9%}
+}
+
+/* Case studies on phones. Sizes and spacing come from the Figma mobile design. */
+@media(max-width:640px){
+  body:has(.case){--text:.75rem;--leading:1.6667;--headline:1.375rem;--section:80px;--gutter:clamp(16px,(100vw - 330px)/3,24px)}
+  body:has(.case) :is(header,body>footer){font-size:.875rem}
+  .case>*{margin-top:80px}
+  .case>.title{margin-top:40px}
+  .case .headline{line-height:1.2727}
+  .title .headline{margin-top:24px}
+  .facts div{grid-template-columns:1fr minmax(0,214px)}
+  /* Lets a section's name and subtitle share one line on most phones. */
+  .kicker{column-gap:clamp(5px,100vw - 2*var(--gutter) - 339px,16px)}
+  .case>.stats{margin:12px calc(-1*var(--gutter)) 0}
+  .stats div{padding:16px var(--gutter)}
+  .problems>div,.pair,.lessons{grid-template-columns:1fr}
   .problems .item{max-width:none}
-  .problems>div{gap:16px}
-  .doc{padding:24px 6% 0}
+  .problems,.problems>div,.lessons,.pair:has(>.item){gap:40px}
+  .points,.pair{gap:24px}
+  blockquote p{font-size:.875rem;line-height:20px}
+  .laptop{padding:28px 9%}
+  .menus{padding:20px 6.5% 32px}.row img{width:17.12%}.menus .row{gap:3.6%}.menus .shots>img{width:19.9%}
+  .doc{padding:24px 10.7% 0}
+  .phone{height:auto;padding:46px 0}.phone img{width:160px}
+  .fade button{padding:0 12px 8px;font-size:.625rem;line-height:16px}
+  .map .wide{display:none}.map .narrow{display:block;max-width:440px;margin:auto}
+  /* Reads across the two desktop columns, as in the design. */
+  .lessons>div{display:contents}
+  .lessons>div:first-child .item+.item{order:1}
 }
