@@ -27,3 +27,9 @@ jobs:
           path: dist
       - id: deployment
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+      # GitHub sometimes can't find the upload right away, so wait and try once more.
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 20
+      - if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
