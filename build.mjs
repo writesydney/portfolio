@@ -70,10 +70,23 @@ ${tile('ceramics.html',`<div class="pic">${pic('play-ceramics','')}</div>`,'Cera
 
 page('about.html','About Sydney Robertson','About','About Sydney Robertson, a product designer in Utah: how the designer works, contact links, a resume and life outside of design.',about(pic));
 
+// An animation sits inside a <picture>, so heights come from the image within it.
+// Phones show galleries in two columns. Photos keep their top-to-bottom order, each going to whichever column is shorter.
+const twoColumns=`<script>
+(()=>{
+  const cols=[...document.querySelector('.gallery').children],home=cols.map(c=>[...c.children]),tall=i=>+(i.matches('img')?i:i.querySelector('img')).style.aspectRatio.split('/')[1],phone=matchMedia('(max-width:640px)');
+  const order=home.flatMap((c,x)=>{let y=0;return c.map(img=>{const at={img,x,y};y+=tall(img);return at})}).sort((a,b)=>Math.round(a.y*10)-Math.round(b.y*10)||a.x-b.x);
+  const arrange=()=>{
+    if(!phone.matches)return cols.forEach((c,x)=>c.append(...home[x]));
+    const h=[0,0];order.forEach(({img})=>{const x=h[1]<h[0]-.05?1:0;cols[x].append(img);h[x]+=tall(img)});
+  };
+  phone.addEventListener('change',arrange);arrange();
+})();
+</script>`;
 const galleries=JSON.parse(fs.readFileSync(at('src/galleries.json'),'utf8'));
 for(const [key,title,alt] of [['illustration','Illustration','Illustration'],['ceramics','Ceramics','Ceramic work']]){
   let n=0;
   page(key+'.html',title,'Play',`${title} gallery: a three-column wall of images.`,
-  `<h1 class="gallery-title">${title}</h1><div class="gallery">${galleries[key].map(c=>`<div>${c.map(([name,r])=>pic(`${key}-${name}`,`${alt} ${++n}`,r)).join('')}</div>`).join('')}</div>`);
+  `<h1 class="gallery-title">${title}</h1><div class="gallery">${galleries[key].map(c=>`<div>${c.map(([name,r])=>pic(`${key}-${name}`,`${alt} ${++n}`,r)).join('')}</div>`).join('')}</div>${twoColumns}`);
 }
 console.log(`Built ${fs.readdirSync(dist).filter(f=>f.endsWith('.html')).length} pages.`);

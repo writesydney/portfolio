@@ -66,6 +66,7 @@ main:has(.gallery){--column:1248px}
 .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3.4vw,24px);margin-top:32px;align-items:start}
 .gallery div{display:grid;gap:inherit}
 .gallery img{width:100%;object-fit:cover}
+@media(max-width:640px){.gallery{grid-template-columns:1fr 1fr}.gallery div:empty{display:none}}
 
 /* About */
 .about{display:grid;gap:52px;margin-top:64px}
